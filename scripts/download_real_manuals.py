@@ -22,7 +22,6 @@ DEST = Path(__file__).resolve().parent.parent / "data" / "manuals" / "eval"
 # filename -> (url, sha256)
 DOCUMENTS = {
     "test_pumping_system__pumping_systemts4.pdf": (
-       
         "https://www.energy.gov/sites/prod/files/2014/05/f16/test_pumping_system__pumping_systemts4.pdf",
         "089b5db0afa043dc26ffc7f87492c116b4eb64d81d9587fcb9156a928166afc5",
     ),
@@ -39,7 +38,6 @@ DOCUMENTS = {
         "e77579152b36363516d2284c77c60d1102b2c4b233ee4e3ff60ce6e245d029fd",
     ),
     "extend_motor_operlife_motor_systemts3.pdf": (
-       
         "https://www1.eere.energy.gov/manufacturing/tech_assistance/pdfs/extend_motor_operlife_motor_systemts3.pdf",
         "ce0dfe769c0be9b511bb9f5f6ceeead1e8f6e56c1bdf40e0752756394fdc6ed4",
     ),

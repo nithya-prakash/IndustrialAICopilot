@@ -1,12 +1,5 @@
-"""OCR fallback for scanned pages with no embedded text layer.
-
-Font metadata isn't available from OCR output, so heading detection here
-relies entirely on the text-pattern heuristic (numbered headings, short
-ALL-CAPS lines) defined once in app/ingestion/pdf_extractor.py and shared
-with the text-layer path there — less reliable than that path's font-size
-signal (which OCR output has no equivalent of), a known limitation for
-scanned documents with inconsistent heading conventions.
-"""
+"""OCR for scanned pages. OCR output has no font sizes, so headings come from the text-pattern
+rule in pdf_extractor only."""
 
 from pathlib import Path
 
@@ -20,10 +13,8 @@ def ocr_pages(path: Path, page_numbers: list[int]) -> list[ExtractedBlock]:
     if not page_numbers:
         return []
 
-    # One page at a time: rendering the whole span from the first to the last scanned page held
-    # every
-    # page in between as an image, which ran a 321-page guide with scanned pages 4 and 321 out of
-    # memory.
+    # One page at a time: rendering the span from first to last scanned page ran a 321-page guide
+    # out of memory.
     blocks: list[ExtractedBlock] = []
     for page_number in sorted(set(page_numbers)):
         images = convert_from_path(str(path), first_page=page_number, last_page=page_number)

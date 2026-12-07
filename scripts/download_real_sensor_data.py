@@ -55,8 +55,13 @@ SENSORS = {
     "efficiency_factor": "SE.txt",  # %, virtual sensor
 }
 
-LABEL_COLUMNS = ["cooler_condition", "valve_condition", "pump_leakage", "accumulator_pressure",
-"stable_flag"]
+LABEL_COLUMNS = [
+    "cooler_condition",
+    "valve_condition",
+    "pump_leakage",
+    "accumulator_pressure",
+    "stable_flag",
+]
 
 
 def _fetch() -> bytes:

@@ -1,21 +1,14 @@
 """Does the system still decline unanswerable questions, and how does the relevance floor change
 that?
 
-    docker compose run --rm -e OLLAMA_URL=http://host.docker.internal:11434 backend \\
-        python -m evaluation.abstention_eval qwen2.5:7b -4.0 -10.0
+    python -m evaluation.abstention_eval qwen2.5:7b -4.0 -10.0   # needs a local Ollama
 
 For each floor value, the 24 questions of data/evaluation/answer_eval.json (16 answerable, 8 not)
-go through
-the production retrieval pipeline (dense + BM25 + RRF + cross-encoder rerank + floor) over the
-whole evaluation
-workspace, which also holds six real documents the questions were not written for. The top 3
-passages go to
-a local Ollama model at temperature 0 with an instruction to answer only from them. Reported per
-floor:
+go through the app's retrieval (dense + BM25 + RRF + rerank + floor) over the whole eval index,
+which also holds six real documents the questions were not written for. The top 3 passages go to a
+local Ollama model at temperature 0, told to answer only from them. Reported per floor:
   answerable   - passages returned, required-fact coverage
-  unanswerable - declined by retrieval (nothing passed the floor) or by the model ("does not cover
-  this")
-                 versus answered anyway
+  unanswerable - declined by retrieval or by the model ("does not cover this"), or answered anyway
   invented     - answers containing a number that is not in the supplied passages or the question
 Deterministic scoring, no judge model. 24 questions is small: one question is about 4 points.
 """
@@ -29,8 +22,9 @@ import urllib.request
 from pathlib import Path
 
 from app.config import get_settings
+from app.db import SessionLocal
 from app.rag.retrieval import hybrid_search
-from evaluation.retrieval_ablation import EVAL_TENANT, AsyncSessionLocal
+from evaluation.index import ensure_index
 
 OLLAMA = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 DATA = Path("data/evaluation")
@@ -72,9 +66,10 @@ async def run_floor(model: str, floor: float, items: list[dict]) -> dict:
         "invented_numbers": 0,
     }
     n_answerable = sum(i["answerable"] for i in items)
-    async with AsyncSessionLocal() as db:
+    await ensure_index()
+    async with SessionLocal() as db:
         for item in items:
-            chunks = await hybrid_search(db, item["question"], tenant_id=EVAL_TENANT, top_k=3)
+            chunks = await hybrid_search(db, item["question"], top_k=3)
             if not chunks:
                 answer, context = "", ""
             else:

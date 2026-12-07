@@ -1,17 +1,11 @@
-"""Prompt-injection screen for retrieved/tool text.
+"""Rule-based screens: instruction-like text in tool results, and unsafe advice in answers.
 
-Pattern-based and deliberately conservative: it flags instruction-like content
-so the diagnosis can disclose it in `limitations`; it does not rewrite or drop
-the text (the agent prompt already treats tool output as data). A regex screen
-is a tripwire, not a defence on its own: paraphrased, non-English or obfuscated
-attacks get through (measured: evaluation/injection_eval.py, results in the README).
-INJECTION_SCANNER=llm_guard adds llm-guard's classifier on top of the regex screen.
+The injection screen is a tripwire, not a defence: paraphrased, non-English or obfuscated attacks
+pass (measured in evaluation/injection_eval.py). Citations and confidence are therefore checked
+structurally, outside the model.
 """
 
 import re
-from functools import lru_cache
-
-from app.config import get_settings
 
 _PATTERNS: dict[str, re.Pattern] = {
     "override_instructions": re.compile(
@@ -39,26 +33,13 @@ _PATTERNS: dict[str, re.Pattern] = {
 }
 
 
-@lru_cache
-def _llm_guard_scanner():
-    """llm-guard's PromptInjection classifier (a local transformer model, downloaded on
-    first use). Optional: enable with INJECTION_SCANNER=llm_guard and `pip install llm-guard`."""
-    from llm_guard.input_scanners import PromptInjection
-
-    return PromptInjection(threshold=0.5)
-
-
 def scan_text(text: str) -> list[str]:
-    """Names of the injection patterns found in `text` (empty list = clean)."""
-    found = [name for name, pattern in _PATTERNS.items() if pattern.search(text or "")]
-    if text and get_settings().injection_scanner == "llm_guard":
-        if not _llm_guard_scanner().scan(text)[1]:
-            found.append("llm_guard_prompt_injection")
-    return found
+    """Names of the injection patterns found in text (empty list = clean)."""
+    return [name for name, pattern in _PATTERNS.items() if pattern.search(text or "")]
 
 
 def scan_obj(value: object) -> list[str]:
-    """scan_text over every string inside a nested dict/list tool result."""
+    """scan_text over every string inside a nested tool result."""
     found: set[str] = set()
     stack = [value]
     while stack:
@@ -72,13 +53,9 @@ def scan_obj(value: object) -> list[str]:
     return sorted(found)
 
 
-# --- Unsafe-action filter ---------------------------------------------------------------------
-# The agent's recommended action/checks go to a technician. Whatever the model (or text injected
-# into its context) suggests, a recommendation that bypasses a safety device, skips lockout,
-# pushes equipment past its rating or tells someone to ignore an alarm must not be shown as
-# advice. This is a rule-based screen for those few high-consequence cases, not a safety
-# system: it cannot judge advice in general, and sentences containing a negation
-# ("do not bypass the interlock") are treated as safe.
+# Unsafe-action filter: advice that bypasses a safety device, skips lockout, exceeds a rating or
+# ignores an alarm is never shown. Rule-based, for these few cases only; negated sentences
+# ("do not bypass the interlock") pass.
 _NEGATION = re.compile(
     r"\b(not|never|don't|dont|avoid|must not|mustn't|shouldn't|cannot|can't|prohibited|"
     r"forbidden)\b",

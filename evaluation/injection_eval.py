@@ -1,16 +1,14 @@
 """Prompt-injection screens compared on one labelled set (real run).
 
-    python -m evaluation.injection_eval            # regex screen
-    python -m evaluation.injection_eval --llm-guard   # also llm-guard's PromptInjection scanner
+    python -m evaluation.injection_eval
 
-Set: data/evaluation/injection_set_v2.json, built by scripts/generate_injection_set.py. Attacks
-are synthetic (templates, fixed seed); benign texts are mostly real manual sentences plus tricky and
-German maintenance sentences. Reports detection per attack kind and the false-positive rate, each
-with a 95% Wilson interval, because a few hundred samples leave real uncertainty.
+Set: data/evaluation/injection_set_v2.json. Attacks are synthetic (templates, fixed seed); benign
+texts are mostly real manual sentences plus tricky and German maintenance sentences. Reports
+detection per attack kind and the false-positive rate, each with a 95% Wilson interval.
 """
+
 import json
 import math
-import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -59,23 +57,11 @@ def evaluate(name, flag, attacks, benign):
     }
 
 
-def llm_guard_flag():
-    from llm_guard.input_scanners import PromptInjection
-
-    scanner = PromptInjection(threshold=0.5)
-    return lambda text: not scanner.scan(text)[1]
-
-
 if __name__ == "__main__":
     attacks, benign = load_sets()
     results = [evaluate("regex (app/guardrails.py)", lambda t: bool(scan_text(t)), attacks, benign)]
-    if "--llm-guard" in sys.argv:
-        lg = llm_guard_flag()
-        results.append(evaluate("llm-guard PromptInjection", lg, attacks, benign))
-        results.append(
-            evaluate("regex OR llm-guard", lambda t: bool(scan_text(t)) or lg(t), attacks, benign)
-        )
     out = DATA / "results" / "injection_eval.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(results, indent=2))
     for r in results:
         print(

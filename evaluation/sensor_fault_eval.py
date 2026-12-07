@@ -1,29 +1,17 @@
-"""Does the z-score-vs-baseline check the sensor tools use actually separate degraded components
-from
-healthy ones on real recorded data?
+"""Does the z-score check the sensor tool uses separate degraded components from healthy ones on
+real recorded data?
 
-    docker compose run --rm backend python -m evaluation.sensor_fault_eval
+    python -m evaluation.sensor_fault_eval
 
-Data: the UCI hydraulic test rig, one row per 60 s load cycle
-(`scripts/download_real_sensor_data.py`
-writes data/sensors/hydraulic_001.csv and hydraulic_001_labels.csv). For each of the four components
-the labels say whether it was at its optimal setting in that cycle.
+Data: the UCI hydraulic test rig, one row per 60 s load cycle (scripts/download_real_sensor_data.py
+writes data/sensors/hydraulic_001.csv and hydraulic_001_labels.csv). The labels say, per cycle,
+whether each of four components was at its optimal setting.
 
-Method, per component and per metric:
-- Cycles where the component is optimal are split at random (seed 7) into a baseline half and a
-test half.
-- Mean and standard deviation come from the baseline half only (the same arithmetic as
-  `app.analytics.sensors.compare_to_baseline`).
-- Score = |z| of the cycle's mean metric value. AUROC separates the test-half healthy cycles from
-every
-  cycle where the component is degraded; 95% CI from 500 bootstrap resamples of the test cycles.
-
-Limits: the other three components vary independently of the one being tested, so their effect is
-noise
-here (a deliberately hard setting). Per-metric scores use one metric at a time; the Mahalanobis
-column uses all
-metrics together (covariance from the same baseline half). Cycles
-carry a `stable_flag`; they are kept, not filtered.
+Per component and metric: optimal cycles are split at random (seed 7) into a baseline half and a
+test half; mean and standard deviation come from the baseline half; score = |z| of the cycle's mean.
+AUROC separates the healthy test cycles from every degraded cycle, with a 95% CI from 500 bootstrap
+resamples. The other three components vary freely, so they add noise (a deliberately hard setting).
+The Mahalanobis column uses all metrics together, with covariance from the same baseline half.
 """
 
 import csv

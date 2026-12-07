@@ -1,35 +1,14 @@
-"""PDF text + structure extraction.
+"""PDF text and structure extraction with pdfplumber.
 
-Uses pdfplumber's per-character font metadata to detect headings by relative
-size rather than a full document-layout model: the most common font size in
-the document is treated as body text, and lines rendered notably larger are
-treated as headings (the single largest heading size found = section, any
-smaller heading size = subsection). This is a lightweight, dependency-free
-heuristic — it works well on manuals with consistent styling.
+Headings: the most common font size is body text; clearly larger lines are headings (largest =
+section, smaller = subsection). Numbered ("5.2 Troubleshooting") and short ALL-CAPS lines count as
+headings whatever their size, the same rule OCR'd pages use.
 
-A second, size-independent signal supplements it: numbered ("5.2
-Troubleshooting") and short ALL-CAPS ("SAFETY") lines are read as headings
-by convention regardless of font size — the same text-pattern heuristic
-app/ingestion/ocr.py already uses for scanned pages with no font metadata
-at all, applied here too so a heading that's bold-only or otherwise styled
-the same size as body text (a real, common inconsistency, not just a
-scanned-page problem) isn't missed entirely. Genuine layout-ML structure
-detection is still a real, larger improvement this doesn't attempt — see
-docs/architecture-decisions.md.
+Two-column pages are read column by column (`_find_column_bands` looks for a vertical gutter);
+otherwise pdfplumber joins both columns' text on the same baseline into one line.
 
-Multi-column pages (a sidebar beside the body, two-column articles) are read
-column by column: pdfplumber's line grouping otherwise joins the left and
-right column text that share a baseline into one line, interleaving two
-unrelated sentences. `_find_column_bands` finds runs of text that share a
-vertical gutter, and only those runs are split; full-width text (titles,
-footers) and ordinary single-column pages take the original code path.
-
-Publisher boilerplate (the "About DOE's Industrial Technologies Program" block and the "PLEASE
-CONTACT"
-panel that close every DOE tip sheet) is dropped before chunking: it names the same program and
-contact
-details on every sheet, so it matches almost any query about "program", "energy" or "information"
-and crowds real content out of the top results.
+The "About DOE" and "PLEASE CONTACT" panels on every DOE tip sheet are dropped: they match almost
+any query about programs or energy and push real content out of the top results.
 """
 
 import re
