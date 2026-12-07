@@ -33,7 +33,7 @@ The questions and phrases were fixed before the extractor change and not edited 
 use identical ground truth. Six phrases had been shortened because the old extractor split the sentence across columns
 (for example "root cause failure analysis" arrived as "root ... cause failure analysis" with sidebar text in between).
 
-Run: `docker compose run --rm backend python -m evaluation.retrieval_ablation data/evaluation/retrieval_questions_real.json`
+Run: `python -m evaluation.retrieval_ablation retrieval_questions_real.json`
 
 ## The problem
 
