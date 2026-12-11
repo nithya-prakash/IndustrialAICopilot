@@ -11,7 +11,7 @@ actually retrieved. Uncertain, severe or unsafe answers wait for a second person
 
 ![In the browser: ask about an overheating motor, get a diagnosis with every cause cited to the manual and confidence 0.72, so it waits for approval; the person who asked cannot approve it, a second reviewer does](docs/images/demo.gif)
 
-Recorded 2026-12-11 in Chrome against this version, with a local `qwen2.5:7b` through Ollama. The diagnosis took 4 min 35 s
+Recorded in Chrome against this version, with a local `qwen2.5:7b` through Ollama. The diagnosis took 4 min 35 s
 on a MacBook (the page's timer shows it); that wait is cut from the GIF. Answers vary between runs, so I recorded it more than
 once and kept a take that needed approval and cited more than one cause; other runs came out at confidence 0.77 (no approval
 needed) or cited only one cause.
