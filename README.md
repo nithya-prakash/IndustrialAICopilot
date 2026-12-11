@@ -9,9 +9,12 @@ supervisor sends small specialist agents to the equipment manuals, the sensor hi
 approved incidents, then writes a diagnosis in which every cause is cited to a passage that was
 actually retrieved. Uncertain, severe or unsafe answers wait for a second person to approve them.
 
-![A diagnosis for an overheating motor with every cause cited to the manual, confidence 0.74 so it waits for approval; the person who asked cannot approve it, a second reviewer does](docs/images/demo.gif)
+![In the browser: ask about an overheating motor, get a diagnosis with every cause cited to the manual and confidence 0.72, so it waits for approval; the person who asked cannot approve it, a second reviewer does](docs/images/demo.gif)
 
-Recorded 2026-12-10 with a local `qwen2.5:7b` through Ollama. One diagnosis took about 2.5 to 3 minutes on a MacBook; that wait is cut from the GIF. Answers vary between runs: in one of three runs of this question, confidence came out at 0.77 and no approval was needed.
+Recorded 2026-12-11 in Chrome against this version, with a local `qwen2.5:7b` through Ollama. The diagnosis took 4 min 35 s
+on a MacBook (the page's timer shows it); that wait is cut from the GIF. Answers vary between runs, so I recorded it more than
+once and kept a take that needed approval and cited more than one cause; other runs came out at confidence 0.77 (no approval
+needed) or cited only one cause.
 
 ## How it works
 
