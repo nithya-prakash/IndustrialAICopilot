@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import Depends, FastAPI, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -24,6 +25,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Industrial AI Copilot", lifespan=lifespan)
+PAGE = Path(__file__).parent / "static" / "index.html"
 
 
 class Reading(BaseModel):
@@ -69,6 +71,12 @@ async def _get(db: AsyncSession, diagnosis_id: str) -> Diagnosis:
     if diagnosis is None:
         raise HTTPException(404, "Diagnosis not found")
     return diagnosis
+
+
+@app.get("/", include_in_schema=False)
+async def page():
+    """A small web page over this API, for trying it in a browser."""
+    return FileResponse(PAGE)
 
 
 @app.get("/health")

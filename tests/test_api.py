@@ -76,3 +76,9 @@ async def test_rejects_non_pdf_and_unknown_ids(client):
     r = await client.post("/documents", files={"file": ("a.txt", b"hi", "text/plain")})
     assert r.status_code == 415
     assert (await client.get("/diagnoses/nope")).status_code == 404
+
+
+async def test_web_page_is_served(client):
+    r = await client.get("/")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")
+    assert "Industrial AI Copilot" in r.text

@@ -75,6 +75,9 @@ python scripts/download_real_sensor_data.py && python scripts/seed_demo.py
 uvicorn app.api:app            # API docs at http://localhost:8000/docs
 ```
 
+Open http://localhost:8000 for a small web page (`app/static/index.html`, plain HTML and JavaScript):
+ask about a machine, read the cited diagnosis, approve or reject it. Or use the API:
+
 ```bash
 curl -X POST localhost:8000/diagnoses -H 'content-type: application/json' \
   -d '{"question": "The motor housing is very hot. What could be wrong?", "equipment_id": "MOTOR-001", "requested_by": "ana"}'
