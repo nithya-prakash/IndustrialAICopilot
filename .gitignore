@@ -21,7 +21,7 @@ data/sensors/*
 data/evaluation/results/
 .DS_Store
 copilot.db
-checkpoints.sqlite
+checkpoints.sqlite*
 qdrant_data/
 data/evaluation/index.db
 data/evaluation/qdrant/
