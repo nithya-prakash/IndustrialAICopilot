@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- A small page over the API: ask for a diagnosis, read it, approve it. No build step.
+<!-- A small page over the API: ask for a diagnosis, read it, approve it, upload manuals. No build step.
      Model output is only ever set with textContent, never as HTML. -->
 <html lang="en">
 <head>
@@ -7,70 +7,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Industrial AI Copilot</title>
 <style>
-  :root { --ink: #1f2933; --muted: #62707d; --line: #dde3e8; --accent: #1f6feb;
-          --ok: #1a7f37; --warn: #b35900; --bad: #c62828; }
+  :root { --ink: #111827; --muted: #6b7280; --line: #e5e7eb; --accent: #1d4ed8; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
-         color: var(--ink); background: #f4f6f8; }
-  header { padding: 14px 28px; background: #14212b; color: #fff; display: flex; gap: 14px;
-           align-items: baseline; }
-  header h1 { margin: 0; font-size: 19px; }
-  header span { color: #9fb3c2; font-size: 13px; }
-  main { display: grid; grid-template-columns: 1fr 340px; gap: 20px; padding: 20px 28px;
-         max-width: 1240px; margin: auto; }
-  section { background: #fff; border: 1px solid var(--line); border-radius: 10px;
-            padding: 16px 20px; margin-bottom: 20px; }
-  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
-       margin: 0 0 10px; }
-  h3 { font-size: 14px; margin: 16px 0 6px; }
-  label { display: block; font-size: 13px; color: var(--muted); margin: 8px 0 4px; }
-  input, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line);
-                    border-radius: 6px; font: inherit; }
-  textarea { height: 60px; resize: vertical; }
-  .row { display: flex; gap: 12px; align-items: end; } .row > * { flex: 1; }
-  button, .row > button { font: inherit; padding: 8px 16px; border: 0; border-radius: 6px;
-                          cursor: pointer; background: var(--accent); color: #fff; flex: none; }
-  button:disabled { opacity: .55; cursor: default; }
-  button.secondary { background: #e6ebf0; color: var(--ink); }
-  .muted { color: var(--muted); font-size: 13px; }
-  .pill { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 13px;
-          margin-right: 6px; background: #e6ebf0; }
-  .ok { background: #dcf3e3; color: var(--ok); } .warn { background: #fff0db; color: var(--warn); }
-  .bad { background: #fde3e3; color: var(--bad); }
-  .cite { font: 12px ui-monospace, Menlo, monospace; background: #eef3fb; color: #1b4f9c;
-          padding: 1px 6px; border-radius: 4px; margin-left: 6px; white-space: nowrap; }
-  ol, ul { margin: 0; padding-left: 20px; } li { margin: 4px 0; }
-  .evidence { border-left: 3px solid var(--line); padding: 2px 10px; margin: 8px 0;
-              font-size: 13px; color: var(--muted); }
-  .card { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
-  .card .row { margin-top: 8px; } .error { color: var(--bad); font-size: 13px; }
+  body { margin: 0; display: flex; min-height: 100vh; color: var(--ink); background: #f9fafb;
+         font: 14px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  nav { width: 220px; flex: none; position: sticky; top: 0; height: 100vh; background: #0f172a; color: #e2e8f0; padding: 18px 12px;
+        display: flex; flex-direction: column; }
+  nav strong { font-size: 15px; padding: 0 8px; }
+  nav small { color: #94a3b8; padding: 0 8px 20px; }
+  nav a { display: block; padding: 7px 10px; margin: 2px 0; border-radius: 6px; color: #cbd5e1; cursor: pointer; }
+  nav a.active { background: #1e293b; color: #fff; }
+  .badge { float: right; background: #f59e0b; color: #111827; border-radius: 99px; padding: 0 7px; font-size: 12px; }
+  .me { margin-top: auto; border-top: 1px solid #1e293b; padding: 14px 4px 0; }
+  .me input { background: #1e293b; border-color: #334155; color: #fff; }
+  main { flex: 1; padding: 28px 36px; max-width: 1000px; }
+  h1 { font-size: 22px; margin: 0; }
+  .lead { color: var(--muted); margin: 2px 0 20px; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+  label { display: block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+          color: var(--muted); margin: 12px 0 5px; }
+  input, textarea { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; color: inherit; }
+  textarea { height: 64px; resize: vertical; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  button { font: inherit; font-weight: 600; padding: 8px 16px; margin-top: 16px; border: 0; border-radius: 6px;
+           cursor: pointer; background: var(--accent); color: #fff; }
+  button:disabled { background: #93a5d8; cursor: default; }
+  button.green { background: #15803d; } button.red { background: #b91c1c; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+          padding: 2px 9px; margin: 0 6px 6px 0; border: 1px solid; border-radius: 99px; }
+  .ok { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+  .warn { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+  .bad { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+  .gray { background: #f3f4f6; color: #374151; border-color: #e5e7eb; }
+  .banner { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 8px 12px; border-radius: 6px; margin: 4px 0; }
+  h3 { font-size: 13px; margin: 16px 0 6px; }
+  ol, ul { margin: 0; padding-left: 20px; } li { margin: 6px 0; }
+  .cite { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; text-transform: uppercase;
+          background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 1px 7px; border-radius: 4px; margin: 3px 4px 0 0; }
+  .evidence { border-left: 3px solid var(--line); padding: 2px 10px; margin: 8px 0; color: var(--muted); }
+  .muted { color: var(--muted); } .error { color: #b91c1c; margin-top: 8px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
-<header><h1>Industrial AI Copilot</h1><span>maintenance diagnosis with cited sources and human approval</span></header>
+<nav>
+  <strong>Industrial AI Copilot</strong><small>maintenance diagnosis</small>
+  <a data-view="copilot" class="active">AI Copilot</a>
+  <a data-view="approvals">Approvals <span class="badge" id="badge" hidden></span></a>
+  <a data-view="manuals">Knowledge Base</a>
+  <div class="me"><label for="me">You are</label><input id="me" value="ana"></div>
+</nav>
 <main>
-  <div>
-    <section>
-      <h2>Ask</h2>
-      <form id="ask">
-        <div class="row">
-          <div><label for="machine">Machine</label><input id="machine" value="MOTOR-001"></div>
-          <div><label for="name">Asked by</label><input id="name" required></div>
-        </div>
-        <label for="question">What is happening?</label>
-        <textarea id="question" required minlength="3"></textarea>
-        <div class="row" style="margin-top:10px"><span id="working" class="muted"></span><button>Diagnose</button></div>
-      </form>
-    </section>
-    <section id="result" hidden></section>
-  </div>
-  <div>
-    <section><h2>Waiting for approval</h2><div id="pending"></div></section>
-    <section><h2>Indexed manuals</h2><ul id="documents" class="muted"></ul></section>
-  </div>
+  <section id="copilot">
+    <h1>AI Copilot</h1>
+    <p class="lead">Describe the problem. The agents search the manuals and the machine's sensor history, then propose a cited diagnosis.</p>
+    <form class="box" id="ask">
+      <label for="question">Question</label><textarea id="question" required minlength="3"></textarea>
+      <label for="machine">Equipment ID</label><input id="machine" value="MOTOR-001">
+      <label>Current sensor readings (optional)</label>
+      <div class="grid" id="readings">
+        <input type="number" step="any" placeholder="temperature" data-metric="temperature">
+        <input type="number" step="any" placeholder="vibration_rms" data-metric="vibration_rms">
+        <input type="number" step="any" placeholder="rpm" data-metric="rpm">
+        <input type="number" step="any" placeholder="pressure" data-metric="pressure">
+      </div>
+      <button id="run">Run diagnosis</button> <span id="working" class="muted"></span>
+    </form>
+    <div class="box" id="result" hidden></div>
+  </section>
+  <section id="approvals" hidden>
+    <h1>Approvals</h1>
+    <p class="lead">Diagnoses with low confidence or high severity wait here until a second person decides.</p>
+    <div id="pending"></div>
+  </section>
+  <section id="manuals" hidden>
+    <h1>Knowledge Base</h1>
+    <p class="lead">Equipment manuals the agents can search and cite.</p>
+    <form class="box" id="upload">
+      <label for="pdf">PDF manual</label>
+      <div class="row"><input type="file" id="pdf" accept="application/pdf" required><button style="margin:0">Upload</button></div>
+      <div id="upload-status" class="muted"></div>
+    </form>
+    <div class="box"><table><thead><tr><th>File</th><th>Pages</th><th>Status</th></tr></thead><tbody id="documents"></tbody></table></div>
+  </section>
 </main>
 <script>
 const $ = (selector) => document.querySelector(selector);
+const me = () => $("#me").value.trim();
 let current = null; // the diagnosis shown in #result
 
 function el(tag, className, text) {
@@ -81,7 +108,8 @@ function el(tag, className, text) {
 }
 
 async function api(path, options = {}) {
-  const response = await fetch(path, { headers: { "content-type": "application/json" }, ...options });
+  const headers = typeof options.body === "string" ? { "content-type": "application/json" } : {};
+  const response = await fetch(path, { headers, ...options });
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
     const detail = body.detail;
@@ -90,31 +118,45 @@ async function api(path, options = {}) {
   return body;
 }
 
-const clock = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
+function show(view) {
+  for (const a of document.querySelectorAll("nav a")) a.classList.toggle("active", a.dataset.view === view);
+  for (const section of document.querySelectorAll("main > section")) section.hidden = section.id !== view;
+  if (view === "approvals") loadPending();
+  if (view === "manuals") loadDocuments();
+}
+for (const a of document.querySelectorAll("nav a")) a.onclick = () => show(a.dataset.view);
 
-function status(d) {
-  if (d.status !== "completed") return [`Failed: ${d.error || "unknown error"}`, "bad"];
+function pills(d) {
+  if (d.status !== "completed") return [el("span", "pill bad", "failed")];
+  const severe = ["high", "critical"].includes(d.severity);
+  const out = [el("span", "pill ok", "completed"), el("span", `pill ${severe ? "bad" : "gray"}`, d.severity),
+               el("span", `pill ${d.confidence >= 0.75 ? "ok" : "warn"}`, `confidence: ${Math.round(d.confidence * 100)}%`)];
   if (d.approval) {
     const approved = d.approval.decision === "approved";
-    return [`${approved ? "Approved" : "Rejected"} by ${d.approval.reviewer}`, approved ? "ok" : "bad"];
+    out.push(el("span", `pill ${approved ? "ok" : "bad"}`, `${d.approval.decision} by ${d.approval.reviewer}`));
+  } else {
+    out.push(d.requires_approval ? el("span", "pill warn", "pending approval") : el("span", "pill ok", "no approval needed"));
   }
-  return d.requires_approval ? ["Waiting for approval", "warn"] : ["No approval needed", "ok"];
+  return out;
 }
 
 function showDiagnosis(d) {
   current = d;
   const box = $("#result");
-  const [label, tone] = status(d);
-  const head = el("div");
-  head.append(el("span", `pill ${tone}`, label), el("span", "pill", `confidence ${d.confidence.toFixed(2)}`),
-              el("span", "pill", `severity ${d.severity}`));
-  box.replaceChildren(el("h2", null, `Diagnosis for ${d.equipment_id || "no machine"}`), head);
-  if (d.summary) box.append(el("p", null, d.summary));
+  box.replaceChildren(el("div"));
+  box.firstChild.append(...pills(d));
+  if (d.status !== "completed") box.append(el("p", "error", d.error || "unknown error"));
+  if (d.requires_approval && !d.approval && d.status === "completed") {
+    box.append(el("div", "banner", "⚠ Human review needed before acting on this diagnosis. It is waiting under Approvals."));
+  }
+  if (d.summary) box.append(el("h3", null, "Summary"), el("p", null, d.summary));
   if (d.possible_causes.length) {
     const causes = el("ol");
     for (const c of d.possible_causes) {
       const item = el("li", null, c.cause);
-      for (const citation of c.supporting_citations) item.append(el("span", "cite", citation));
+      const chips = el("div");
+      for (const citation of c.supporting_citations) chips.append(el("span", "cite", `[${citation.replace(/^\[+|\]+$/g, "")}]`));
+      item.append(chips);
       causes.append(item);
     }
     box.append(el("h3", null, "Possible causes"), causes);
@@ -123,7 +165,7 @@ function showDiagnosis(d) {
   if (d.recommended_checks.length) {
     const checks = el("ul");
     for (const check of d.recommended_checks) checks.append(el("li", null, check));
-    box.append(el("h3", null, "Checks"), checks);
+    box.append(el("h3", null, "Recommended checks"), checks);
   }
   if (d.evidence.length) {
     box.append(el("h3", null, "Evidence"));
@@ -140,54 +182,80 @@ function showDiagnosis(d) {
 }
 
 async function loadPending() {
-  const list = $("#pending");
   const items = await api("/approvals/pending");
-  list.replaceChildren(...(items.length ? [] : [el("p", "muted", "Nothing is waiting.")]));
+  $("#badge").textContent = items.length;
+  $("#badge").hidden = !items.length;
+  const list = $("#pending");
+  list.replaceChildren(...(items.length ? [] : [el("div", "box muted", "Nothing is waiting for review.")]));
   for (const d of items) {
-    const card = el("div", "card");
-    const reviewer = el("input");
-    reviewer.placeholder = "Reviewer";
+    const card = el("div", "box");
+    const title = el("div");
+    title.append(el("strong", null, d.question), el("div", null));
+    title.lastChild.append(...pills(d).slice(1, 3));
+    const comments = el("textarea");
+    comments.placeholder = "Add context for this decision…";
     const error = el("div", "error");
     const decide = (decision) => async () => {
       try {
-        const body = JSON.stringify({ reviewer: reviewer.value, decision });
+        const body = JSON.stringify({ reviewer: me(), decision, comments: comments.value || null });
         const decided = await api(`/diagnoses/${d.id}/decision`, { method: "POST", body });
         if (current && current.id === d.id) showDiagnosis(decided);
-        await loadPending();
+        const done = el("div");
+        done.append(...pills(decided));
+        card.replaceChildren(el("strong", null, d.question), done);
+        const left = await api("/approvals/pending");
+        $("#badge").textContent = left.length;
+        $("#badge").hidden = !left.length;
       } catch (err) {
         error.textContent = err.message;
       }
     };
-    const approve = el("button", null, "Approve");
+    const approve = el("button", "green", "Approve");
     approve.onclick = decide("approved");
-    const reject = el("button", "secondary", "Reject");
+    const reject = el("button", "red", "Reject");
     reject.onclick = decide("rejected");
     const actions = el("div", "row");
-    actions.append(reviewer, approve, reject);
-    card.append(el("strong", null, d.question),
-                el("div", "muted", `${d.requested_by} · ${d.equipment_id || "no machine"} · confidence ${d.confidence.toFixed(2)}`),
-                actions, error);
+    actions.append(approve, reject);
+    const label = el("label", null, "Comments (optional)");
+    card.append(title, el("div", "muted", `${d.equipment_id || "no machine"} · asked by ${d.requested_by}`),
+                el("p", "muted", d.summary || ""));
+    if (d.possible_causes.length) card.append(el("div", null, `Top cause: ${d.possible_causes[0].cause}`));
+    card.append(label, comments, actions, error);
     list.append(card);
   }
 }
 
 async function loadDocuments() {
-  const docs = await api("/documents");
-  $("#documents").replaceChildren(...docs.map((d) => el("li", null, `${d.filename} · ${d.pages} pages`)));
+  const rows = (await api("/documents")).map((d) => {
+    const row = el("tr");
+    const status = el("td");
+    status.append(el("span", "pill ok", "ready"));
+    row.append(el("td", null, d.filename), el("td", null, d.pages), status);
+    return row;
+  });
+  $("#documents").replaceChildren(...rows);
 }
 
 $("#ask").addEventListener("submit", async (event) => {
   event.preventDefault();
-  const button = $("#ask button");
+  const button = $("#run");
   button.disabled = true;
+  button.textContent = "Running diagnosis…";
   const started = Date.now();
-  const timer = setInterval(() => { $("#working").textContent = `Agents working… ${clock(Date.now() - started)}`; }, 500);
+  const seconds = () => Math.round((Date.now() - started) / 1000);
+  const tick = () => { $("#working").textContent = `Agents searching the manual and sensor history… ${seconds()} s`; };
+  tick();
+  const timer = setInterval(tick, 1000);
   try {
-    const body = JSON.stringify({ question: $("#question").value, requested_by: $("#name").value,
-                                  equipment_id: $("#machine").value || null });
+    const readings = {};
+    for (const input of document.querySelectorAll("#readings input")) {
+      if (input.value !== "") readings[input.dataset.metric] = Number(input.value);
+    }
+    const body = JSON.stringify({ question: $("#question").value, requested_by: me(), equipment_id: $("#machine").value || null,
+                                  readings: Object.keys(readings).length ? readings : null });
     const diagnosis = await api("/diagnoses", { method: "POST", body });
     clearInterval(timer);
-    $("#working").textContent = `Answered in ${clock(Date.now() - started)}`;
+    $("#working").textContent = `Answered in ${seconds()} s`;
     showDiagnosis(diagnosis);
     await loadPending();
   } catch (err) {
@@ -195,11 +263,25 @@ $("#ask").addEventListener("submit", async (event) => {
     $("#working").textContent = err.message;
   } finally {
     button.disabled = false;
+    button.textContent = "Run diagnosis";
+  }
+});
+
+$("#upload").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = new FormData();
+  form.append("file", $("#pdf").files[0]);
+  $("#upload-status").textContent = "Extracting, chunking and indexing…";
+  try {
+    const doc = await api("/documents", { method: "POST", body: form });
+    $("#upload-status").textContent = `${doc.filename}: ${doc.pages} pages indexed`;
+    await loadDocuments();
+  } catch (err) {
+    $("#upload-status").textContent = err.message;
   }
 });
 
 loadPending();
-loadDocuments();
 </script>
 </body>
 </html>
