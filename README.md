@@ -9,12 +9,12 @@ supervisor sends small specialist agents to the equipment manuals, the sensor hi
 approved incidents, then writes a diagnosis in which every cause is cited to a passage that was
 actually retrieved. Uncertain, severe or unsafe answers wait for a second person to approve them.
 
-![In the browser: ask about an overheating motor, get a diagnosis with every cause cited to the manual and confidence 0.72, so it waits for approval; the person who asked cannot approve it, a second reviewer does](docs/images/demo.gif)
+![In the browser, in real time: the manual is indexed; a technician asks about an overheating motor and enters a 96 °C reading; the diagnosis arrives in 8 s with four causes, each cited to the manual, and high severity, so it waits for approval; the person who asked cannot approve it, a second reviewer adds a comment and approves](docs/images/demo.gif)
 
-Recorded in Chrome against this version, with a local `qwen2.5:7b` through Ollama. The diagnosis took 4 min 35 s
-on a MacBook (the page's timer shows it); that wait is cut from the GIF. Answers vary between runs, so I recorded it more than
-once and kept a take that needed approval and cited more than one cause; other runs came out at confidence 0.77 (no approval
-needed) or cited only one cause.
+Recorded in Chrome against this version in real time, with no cuts or speed-up, using `openai/gpt-oss-120b` on Groq
+(free tier); the diagnosis took 8 s. A local model works too but is much slower: one diagnosis with `qwen2.5:7b` through
+Ollama took about 4.5 minutes on a MacBook. Answers vary between runs, so I recorded more than once and kept a take that
+needed approval and cited more than one cause; one run cited only one cause.
 
 ## How it works
 
@@ -79,7 +79,7 @@ uvicorn app.api:app            # API docs at http://localhost:8000/docs
 ```
 
 Open http://localhost:8000 for a small web page (`app/static/index.html`, plain HTML and JavaScript):
-ask about a machine, read the cited diagnosis, approve or reject it. Or use the API:
+upload manuals, ask about a machine, read the cited diagnosis, approve or reject it. Or use the API:
 
 ```bash
 curl -X POST localhost:8000/diagnoses -H 'content-type: application/json' \
