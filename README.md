@@ -93,6 +93,21 @@ Or with Docker: `docker compose up --build`. Upload your own manuals with `POST 
 sensor readings with `POST /sensors`. Tests: `pytest` (no model downloads, no services).
 Evaluations: `make eval`.
 
+### Tracing with Langfuse (optional)
+
+```bash
+pip install -r requirements-tracing.txt
+# in .env: LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY and LANGFUSE_BASE_URL (your own server)
+```
+
+With both keys set, every diagnosis becomes one [Langfuse](https://langfuse.com) trace: a generation
+for each model call (prompt, reply, input and output tokens) and a span for each tool call, failed
+ones marked as errors. The reviewer's decision joins the same trace later, because the trace id is
+derived from the diagnosis id. Without the keys nothing changes and the package is not needed
+(`app/tracing.py`). Traces hold questions, sensor readings and manual passages, so a self-hosted
+Langfuse keeps them on site; names of technicians and reviewers are not sent. The tests check the
+recorded spans with an in-memory exporter; I have not run it against a Langfuse server.
+
 ## Design choices
 
 - **A supervisor with small specialists** instead of one agent holding every tool: each step has a
@@ -106,6 +121,28 @@ Evaluations: `make eval`.
 
 The approval and confidence pattern is also published as a free agent skill:
 [Human Approval Gate for AI Agents](https://www.agensi.io/skills/human-approval-gate-for-ai-agents) on Agensi.
+
+## EU AI Act
+
+This is an engineering checklist, not a legal assessment. Whether a deployment counts as high-risk
+depends on how it is used, not on the code: the copilot only advises a person and controls no
+machine, which points away from the high-risk categories (a safety component of a regulated
+product, Article 6(1) and Annex I, or of critical infrastructure, Annex III point 2), but a
+deployer would have to check that for their own site. Article 4 (AI literacy of the staff who use
+it) applies either way and is the deployer's job.
+
+If a deployment were high-risk, this is what the code already gives and what is missing:
+
+| Article | What it asks for | In this repo | Missing |
+| --- | --- | --- | --- |
+| 9 Risk management | Known risks identified and reduced | Unsafe advice is replaced and forces review (`app/guardrails.py`); unverified citations are dropped | A written, maintained risk register |
+| 10 Data | Suitable, checked data | Sources and licences listed under Data sources; evaluation sets described with their limits | Independent labels; the question sets are small and mostly mine |
+| 11 Technical documentation | Annex IV documentation | This README, `docs/` and the measured results | Annex IV is far more than a README |
+| 12 Record-keeping | Automatic logs of what the system did | Each diagnosis is stored with its question, evidence, tool calls, confidence and limitations; each approval with reviewer, decision and time; optional Langfuse traces of every model and tool call | A retention policy; the logs are not tamper-evident |
+| 13 Information for deployers | Capabilities, limits, accuracy | The Results table and the Limitations below; each diagnosis lists its own limitations and confidence | Instructions for use written for a non-technical deployer |
+| 14 Human oversight | People can understand, override and stop it | Severe, uncertain or unsafe diagnoses pause for approval; the requester cannot approve their own; a reviewer can reject; nothing is done to equipment | Training for reviewers; a measure of whether reviewers just click approve |
+| 15 Accuracy, robustness, cybersecurity | Declared accuracy, resistance to manipulation | Retrieval, sensor and declining results in the Results table; citations and confidence enforced in code because the injection screen is weak | Login and access control; the injection screen catches under half of the attacks |
+| 50 Transparency | People know they deal with AI | The page is titled "AI Copilot" and every answer is shown as a diagnosis to approve | No machine-readable marking of generated text |
 
 ## Limitations
 
