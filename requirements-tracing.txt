@@ -1,0 +1,2 @@
+# Optional: Langfuse tracing (app/tracing.py), used only when LANGFUSE_* keys are set.
+langfuse==5.3.0

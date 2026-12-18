@@ -44,6 +44,10 @@ class Settings(BaseSettings):
     upload_dir: str = "data/manuals/uploads"
     # Where paused approvals are kept, so they survive a restart. Empty = in memory.
     checkpoint_path: str = "./checkpoints.sqlite"
+    # Optional Langfuse tracing (app/tracing.py): off unless both keys are set.
+    langfuse_public_key: str = ""
+    langfuse_secret_key: str = ""
+    langfuse_base_url: str = "https://cloud.langfuse.com"
 
     @property
     def llm_base_url_resolved(self) -> str:

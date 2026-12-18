@@ -10,6 +10,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.types import Command
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app import tracing
 from app.agents.graph import build_graph
 from app.config import get_settings
 from app.db import Diagnosis
@@ -35,8 +36,8 @@ async def get_checkpointer():
 
 async def _graph(db: AsyncSession, model_call):
     return build_graph(
-        model_call,
-        lambda name, args: run_tool(name, args, db),
+        tracing.traced_model(model_call),
+        tracing.traced_tool(lambda name, args: run_tool(name, args, db)),
         approval_threshold=get_settings().confidence_approval_threshold,
         checkpointer=await get_checkpointer(),
     )
@@ -68,12 +69,22 @@ async def run_diagnosis(
     )
     config = {"configurable": {"thread_id": diagnosis.id}}
     graph = await _graph(db, model_call or call_model)
-    try:
-        await graph.ainvoke({"request": request_text(question, equipment_id, readings)}, config)
-        state = (await graph.aget_state(config)).values
-        result = state.get("diagnosis") or {"status": "failed", "error": "No diagnosis produced"}
-    except LLMError as exc:
-        state, result = {}, {"status": "failed", "error": str(exc)}
+    request = request_text(question, equipment_id, readings)
+    with tracing.observe(
+        "diagnosis", diagnosis.id, as_type="agent", input=request, metadata={"id": diagnosis.id}
+    ) as trace:
+        try:
+            await graph.ainvoke({"request": request}, config)
+            state = (await graph.aget_state(config)).values
+            result = state.get("diagnosis") or {
+                "status": "failed",
+                "error": "No diagnosis produced",
+            }
+        except LLMError as exc:
+            state, result = {}, {"status": "failed", "error": str(exc)}
+        if trace:
+            keys = ("status", "error", "confidence", "severity", "requires_approval")
+            trace.update(output={k: result.get(k) for k in keys})
 
     diagnosis.status = result["status"]
     diagnosis.error = result.get("error")
@@ -103,5 +114,6 @@ async def resume(db: AsyncSession, diagnosis_id: str, decision: str, reviewer: s
     graph = await _graph(db, call_model)
     if not (await graph.aget_state(config)).next:
         return False
-    await graph.ainvoke(Command(resume={"decision": decision, "reviewer": reviewer}), config)
+    with tracing.observe("approval", diagnosis_id, input={"decision": decision}):
+        await graph.ainvoke(Command(resume={"decision": decision, "reviewer": reviewer}), config)
     return True
