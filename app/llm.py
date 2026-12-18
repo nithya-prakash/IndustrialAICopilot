@@ -26,6 +26,7 @@ class ToolCall:
 class ModelTurn:
     text: str = ""
     tool_calls: list[ToolCall] = field(default_factory=list)
+    usage: dict[str, int] = field(default_factory=dict)  # input and output tokens, for tracing
 
 
 async def call_model(messages: list[dict], system: str, tools: list[dict] | None = None):
@@ -57,6 +58,7 @@ async def _call_anthropic(messages, system, tools) -> ModelTurn:
         tool_calls=[
             ToolCall(b.id, b.name, b.input) for b in response.content if b.type == "tool_use"
         ],
+        usage={"input": response.usage.input_tokens, "output": response.usage.output_tokens},
     )
 
 
@@ -133,4 +135,6 @@ async def _call_openai(messages, system, tools) -> ModelTurn:
         ]
     except json.JSONDecodeError as exc:
         raise LLMError(f"Model returned malformed tool arguments: {exc}") from exc
-    return ModelTurn(text=message.content or "", tool_calls=calls)
+    usage = response.usage
+    tokens = {"input": usage.prompt_tokens, "output": usage.completion_tokens} if usage else {}
+    return ModelTurn(text=message.content or "", tool_calls=calls, usage=tokens)
