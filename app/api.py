@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import Depends, FastAPI, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -13,7 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.runner import resume, run_diagnosis
 from app.config import get_settings
-from app.db import Approval, Diagnosis, Document, SensorReading, create_tables, get_db
+from app.db import Approval, Diagnosis, Document, SensorReading, WorkOrder, create_tables, get_db
 from app.ingestion.pipeline import ingest_pdf
 from app.sensors import to_utc
 
@@ -64,6 +64,39 @@ def _out(d: Diagnosis, approval: Approval | None = None) -> dict:
         else None
     )
     return data
+
+
+class WorkOrderRequest(BaseModel):
+    diagnosis_id: str = Field(min_length=1, max_length=36)
+    ticket_ref: str | None = Field(default=None, max_length=64)
+
+
+PRIORITY = {"critical": "P1", "high": "P2", "medium": "P3", "low": "P4"}
+
+
+def work_order_status(diagnosis: Diagnosis, approval: Approval | None) -> str:
+    """Rejected diagnoses cancel the work order; unapproved ones that need review hold it."""
+    if approval is not None and approval.decision == "rejected":
+        return "cancelled"
+    if diagnosis.requires_approval and approval is None:
+        return "awaiting_approval"
+    return "open"
+
+
+def _work_order(order: WorkOrder, diagnosis: Diagnosis, approval: Approval | None) -> dict:
+    return {
+        "id": order.id,
+        "number": f"WO-{order.id:05d}",
+        "ticket_ref": order.ticket_ref,
+        "diagnosis_id": diagnosis.id,
+        "equipment_id": diagnosis.equipment_id,
+        "priority": order.priority,
+        "status": work_order_status(diagnosis, approval),
+        "summary": diagnosis.summary,
+        "recommended_action": diagnosis.recommended_action,
+        "recommended_checks": diagnosis.recommended_checks,
+        "created_at": order.created_at,
+    }
 
 
 async def _get(db: AsyncSession, diagnosis_id: str) -> Diagnosis:
@@ -171,3 +204,55 @@ async def decide(diagnosis_id: str, body: Decision, db: AsyncSession = Depends(g
         raise HTTPException(409, "This diagnosis was already decided") from exc
     await resume(db, diagnosis_id, body.decision, body.reviewer)
     return _out(diagnosis, approval)
+
+
+@app.post("/work-orders", status_code=201)
+async def create_work_order(
+    body: WorkOrderRequest, response: Response, db: AsyncSession = Depends(get_db)
+):
+    """One work order per diagnosis and per ticket. Asking again returns the existing one (200),
+    so a flow that retries, or a ticket sent twice, does not create duplicates."""
+    diagnosis = await _get(db, body.diagnosis_id)
+    if diagnosis.status != "completed":
+        raise HTTPException(409, "A failed diagnosis cannot become a work order")
+    same = WorkOrder.diagnosis_id == diagnosis.id
+    if body.ticket_ref:
+        same = same | (WorkOrder.ticket_ref == body.ticket_ref)
+    order = await db.scalar(select(WorkOrder).where(same))
+    if order is None:
+        order = WorkOrder(
+            diagnosis_id=diagnosis.id,
+            ticket_ref=body.ticket_ref,
+            priority=PRIORITY.get(diagnosis.severity, "P4"),
+        )
+        db.add(order)
+        try:
+            await db.commit()
+        except IntegrityError:  # created by a parallel request a moment ago
+            await db.rollback()
+            order = await db.scalar(select(WorkOrder).where(same))
+            response.status_code = 200
+    else:
+        response.status_code = 200
+    source = await _get(db, order.diagnosis_id)
+    approval = await db.scalar(select(Approval).where(Approval.diagnosis_id == source.id))
+    return _work_order(order, source, approval)
+
+
+@app.get("/work-orders")
+async def list_work_orders(
+    status: Literal["open", "awaiting_approval", "cancelled"] | None = None,
+    ticket_ref: str | None = None,
+    db: AsyncSession = Depends(get_db),
+):
+    query = (
+        select(WorkOrder, Diagnosis, Approval)
+        .join(Diagnosis, Diagnosis.id == WorkOrder.diagnosis_id)
+        .outerjoin(Approval, Approval.diagnosis_id == WorkOrder.diagnosis_id)
+        .order_by(WorkOrder.id.desc())
+    )
+    if ticket_ref:
+        query = query.where(WorkOrder.ticket_ref == ticket_ref)
+    rows = await db.execute(query)
+    orders = [_work_order(*row) for row in rows]
+    return [o for o in orders if status is None or o["status"] == status]

@@ -87,6 +87,21 @@ class Approval(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
+class WorkOrder(Base):
+    """A work order made from a diagnosis, for example by the n8n ticket flow.
+
+    Priority comes from the diagnosis' severity. Status is not stored: it is worked out from
+    the diagnosis' approval each time, so approving or rejecting later changes it too.
+    """
+
+    __tablename__ = "work_orders"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    diagnosis_id: Mapped[str] = mapped_column(ForeignKey("diagnoses.id"), unique=True)
+    ticket_ref: Mapped[str | None] = mapped_column(String(64), unique=True)  # id in its source
+    priority: Mapped[str] = mapped_column(String(2))  # "P1" (critical) to "P4" (low)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
 async def create_tables() -> None:
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
