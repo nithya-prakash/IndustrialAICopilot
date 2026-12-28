@@ -45,6 +45,9 @@ flowchart LR
   pending approval survives a restart. The person who asked cannot approve their own diagnosis.
 - **Incident memory**: approved diagnoses become searchable background for later questions.
 - **MCP server**: the same tools for any MCP client, `python -m app.mcp_server`.
+- **Ticket triage with n8n** ([`automation/n8n`](automation/n8n)): a flow turns a maintenance ticket into
+  a work order (`POST /work-orders`) with a priority from the severity. Work orders that need a review
+  stay `awaiting_approval` until a second person approves.
 
 ## Results
 
@@ -89,7 +92,7 @@ curl -X POST localhost:8000/diagnoses/<id>/decision -H 'content-type: applicatio
   -d '{"reviewer": "ben", "decision": "approved"}'
 ```
 
-Or with Docker: `docker compose up --build`. Upload your own manuals with `POST /documents` and
+Or with Docker: `docker compose up --build`. Ticket triage with n8n: see [`automation/n8n`](automation/n8n). Upload your own manuals with `POST /documents` and
 sensor readings with `POST /sensors`. Tests: `pytest` (no model downloads, no services).
 Evaluations: `make eval`.
 
@@ -156,7 +159,7 @@ If a deployment were high-risk, this is what the code already gives and what is 
   citations and confidence are enforced in code instead.
 - Sensor data is one hydraulic rig, per-cycle means, with assumed timestamps. Valve and accumulator
   faults are only weakly detectable with z-scores (AUROC 0.84 and 0.74 at best).
-- There is no login. Run it locally or behind your own authentication.
+- There is no login. Run it locally or behind your own authentication. The n8n webhook has none either.
 - Scanned pages need Tesseract installed; without it they are skipped with a warning.
 
 ## Data sources
