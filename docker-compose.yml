@@ -12,6 +12,21 @@ services:
       - state:/app/state
       - hf_cache:/home/appuser/.cache/huggingface
 
+  # Optional ticket triage (automation/n8n): docker compose --profile n8n up -d
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:3.7.6
+    profiles: ["n8n"]
+    environment:
+      COPILOT_URL: http://copilot:8000
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"  # the flow reads COPILOT_URL
+      GENERIC_TIMEZONE: Europe/Berlin
+    ports:
+      - "127.0.0.1:5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./automation/n8n:/workflows:ro
+
 volumes:
   state:
   hf_cache:
+  n8n_data:

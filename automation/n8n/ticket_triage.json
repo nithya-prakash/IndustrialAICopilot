@@ -1,0 +1,382 @@
+{
+  "id": "TicketTriage0001",
+  "name": "Maintenance ticket triage",
+  "active": false,
+  "nodes": [
+    {
+      "id": "1b0c8a52-0d0e-4b41-9a8e-2f6b2b6c0001",
+      "name": "Ticket received",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "5e7d4c1a-6b2f-4f0e-8a3d-9c1b2a3d0001",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "maintenance-ticket",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "1b0c8a52-0d0e-4b41-9a8e-2f6b2b6c0002",
+      "name": "Check ticket",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Validate the ticket and turn it into the copilot's diagnosis request.\n// ticket_id is required: it is how a resent ticket is recognised.\nreturn $input.all().map((item) => {\n  const t = item.json.body ?? {};\n  const missing = ['ticket_id', 'equipment_id', 'description', 'reported_by'].filter(\n    (k) => typeof t[k] !== 'string' || !t[k].trim(),\n  );\n  return {\n    json: {\n      valid: missing.length === 0,\n      problem: missing.length ? `Missing or empty: ${missing.join(', ')}` : null,\n      ticket_ref: String(t.ticket_id ?? '').trim().slice(0, 64),\n      request: {\n        question: String(t.description ?? '').slice(0, 2000),\n        requested_by: String(t.reported_by ?? '').slice(0, 64),\n        equipment_id: String(t.equipment_id ?? '').slice(0, 128),\n        readings: t.readings && typeof t.readings === 'object' ? t.readings : null,\n      },\n    },\n  };\n});"
+      }
+    },
+    {
+      "id": "1b0c8a52-0d0e-4b41-9a8e-2f6b2b6c0003",
+      "name": "Ticket complete?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "1b0c8a52-0d0e-4b41-9a8e-2f6b2b6c0004",
+      "name": "Reject ticket",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: $json.problem }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "1b0c8a52-0d0e-4b41-9a8e-2f6b2b6c0005",
+      "name": "Diagnose",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        -200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.COPILOT_URL }}/diagnoses",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Check ticket').item.json.request) }}",
+        "options": {
+          "timeout": 300000
+        }
+      }
+    },
+    {
+      "id": "1b0c8a52-0d0e-4b41-9a8e-2f6b2b6c0006",
+      "name": "Diagnosis completed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        -100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.status }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "completed"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "1b0c8a52-0d0e-4b41-9a8e-2f6b2b6c0007",
+      "name": "Report failed diagnosis",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        100
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'The diagnosis failed, so no work order was made', diagnosis_id: $json.id }) }}",
+        "options": {
+          "responseCode": 502
+        }
+      }
+    },
+    {
+      "id": "1b0c8a52-0d0e-4b41-9a8e-2f6b2b6c0008",
+      "name": "Create work order",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        -200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.COPILOT_URL }}/work-orders",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ diagnosis_id: $json.id, ticket_ref: $('Check ticket').item.json.ticket_ref }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "1b0c8a52-0d0e-4b41-9a8e-2f6b2b6c0009",
+      "name": "Reply with work order",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        -200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ work_order: $json.number, priority: $json.priority, status: $json.status, equipment_id: $json.equipment_id, summary: $json.summary, recommended_action: $json.recommended_action }) }}",
+        "options": {
+          "responseCode": 201
+        }
+      }
+    },
+    {
+      "id": "1b0c8a52-0d0e-4b41-9a8e-2f6b2b6c0010",
+      "name": "Find existing work order",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        -300
+      ],
+      "alwaysOutputData": true,
+      "parameters": {
+        "url": "={{ $env.COPILOT_URL }}/work-orders",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "ticket_ref",
+              "value": "={{ $json.ticket_ref }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "1b0c8a52-0d0e-4b41-9a8e-2f6b2b6c0011",
+      "name": "Ticket seen before?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        880,
+        -300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c3",
+              "leftValue": "={{ $json.number ?? '' }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "1b0c8a52-0d0e-4b41-9a8e-2f6b2b6c0012",
+      "name": "Reply with existing work order",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        -480
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ work_order: $json.number, priority: $json.priority, status: $json.status, equipment_id: $json.equipment_id, summary: $json.summary, recommended_action: $json.recommended_action, duplicate: true }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Ticket received": {
+      "main": [
+        [
+          {
+            "node": "Check ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check ticket": {
+      "main": [
+        [
+          {
+            "node": "Ticket complete?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ticket complete?": {
+      "main": [
+        [
+          {
+            "node": "Find existing work order",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Diagnose": {
+      "main": [
+        [
+          {
+            "node": "Diagnosis completed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Diagnosis completed?": {
+      "main": [
+        [
+          {
+            "node": "Create work order",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report failed diagnosis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create work order": {
+      "main": [
+        [
+          {
+            "node": "Reply with work order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find existing work order": {
+      "main": [
+        [
+          {
+            "node": "Ticket seen before?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ticket seen before?": {
+      "main": [
+        [
+          {
+            "node": "Reply with existing work order",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Diagnose",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
