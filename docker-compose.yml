@@ -26,7 +26,21 @@ services:
       - n8n_data:/home/node/.n8n
       - ./automation/n8n:/workflows:ro
 
+  # Optional knowledge graph (app/graph/): docker compose --profile graph up -d
+  # Set NEO4J_PASSWORD in .env, and NEO4J_URI=bolt://neo4j:7687 for the copilot container.
+  neo4j:
+    image: neo4j:5.26.35-community
+    profiles: ["graph"]
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-}  # Neo4j refuses to start with an empty password
+    ports:
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    volumes:
+      - neo4j_data:/data
+
 volumes:
   state:
   hf_cache:
   n8n_data:
+  neo4j_data:

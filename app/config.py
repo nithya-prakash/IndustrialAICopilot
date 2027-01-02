@@ -48,6 +48,12 @@ class Settings(BaseSettings):
     langfuse_public_key: str = ""
     langfuse_secret_key: str = ""
     langfuse_base_url: str = "https://cloud.langfuse.com"
+    # Optional knowledge graph in Neo4j (app/graph/): off unless NEO4J_URI is set.
+    neo4j_uri: str = ""
+    neo4j_user: str = "neo4j"
+    neo4j_password: str = ""
+    graph_seed_entities: int = 8  # entities the full-text index may match per question
+    graph_hop_weight: float = 0.5  # weight of passages reached through a neighbouring entity
 
     @property
     def llm_base_url_resolved(self) -> str:

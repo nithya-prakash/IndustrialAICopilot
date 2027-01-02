@@ -12,7 +12,7 @@ from mcp.server.lowlevel import Server
 from mcp.server.stdio import stdio_server
 
 from app.db import SessionLocal, create_tables
-from app.tools import TOOLS, run_tool
+from app.tools import available_tools, run_tool
 
 server = Server("industrial-copilot")
 
@@ -21,7 +21,7 @@ server = Server("industrial-copilot")
 async def list_tools() -> list[types.Tool]:
     return [
         types.Tool(name=t["name"], description=t["description"], inputSchema=t["input_schema"])
-        for t in TOOLS
+        for t in available_tools()
     ]
 
 

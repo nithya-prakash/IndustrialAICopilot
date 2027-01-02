@@ -1,0 +1,2104 @@
+{
+ "source": "scripts/build_graph.py extract, openai qwen2.5:7b",
+ "passages": [
+  {
+   "key": "electric_motor_manual.pdf:Safety",
+   "document": "electric_motor_manual.pdf"
+  },
+  {
+   "key": "electric_motor_manual.pdf:Installation",
+   "document": "electric_motor_manual.pdf"
+  },
+  {
+   "key": "electric_motor_manual.pdf:Troubleshooting > Excessive vibration",
+   "document": "electric_motor_manual.pdf"
+  },
+  {
+   "key": "electric_motor_manual.pdf:Troubleshooting > Overheating",
+   "document": "electric_motor_manual.pdf"
+  },
+  {
+   "key": "electric_motor_manual.pdf:Troubleshooting > Unusual noise",
+   "document": "electric_motor_manual.pdf"
+  },
+  {
+   "key": "electric_motor_manual.pdf:Maintenance > Bearings",
+   "document": "electric_motor_manual.pdf"
+  },
+  {
+   "key": "electric_motor_manual.pdf:Maintenance > Lubrication",
+   "document": "electric_motor_manual.pdf"
+  },
+  {
+   "key": "air_compressor_manual.pdf:Safety > Pressure relief",
+   "document": "air_compressor_manual.pdf"
+  },
+  {
+   "key": "air_compressor_manual.pdf:Safety > Depressurizing",
+   "document": "air_compressor_manual.pdf"
+  },
+  {
+   "key": "air_compressor_manual.pdf:Installation > Location",
+   "document": "air_compressor_manual.pdf"
+  },
+  {
+   "key": "air_compressor_manual.pdf:Installation > Condensate drain",
+   "document": "air_compressor_manual.pdf"
+  },
+  {
+   "key": "air_compressor_manual.pdf:Troubleshooting > Slow pressure build-up",
+   "document": "air_compressor_manual.pdf"
+  },
+  {
+   "key": "air_compressor_manual.pdf:Troubleshooting > Excess oil carryover",
+   "document": "air_compressor_manual.pdf"
+  },
+  {
+   "key": "air_compressor_manual.pdf:Troubleshooting > Compressor overheating",
+   "document": "air_compressor_manual.pdf"
+  },
+  {
+   "key": "air_compressor_manual.pdf:Troubleshooting > Frequent cycling",
+   "document": "air_compressor_manual.pdf"
+  },
+  {
+   "key": "air_compressor_manual.pdf:Maintenance > Oil change",
+   "document": "air_compressor_manual.pdf"
+  },
+  {
+   "key": "air_compressor_manual.pdf:Maintenance > Valve inspection",
+   "document": "air_compressor_manual.pdf"
+  },
+  {
+   "key": "air_compressor_manual.pdf:Maintenance > Belt tension",
+   "document": "air_compressor_manual.pdf"
+  },
+  {
+   "key": "air_compressor_manual.pdf:Maintenance > Receiver inspection",
+   "document": "air_compressor_manual.pdf"
+  },
+  {
+   "key": "centrifugal_pump_manual.pdf:Safety > Isolation",
+   "document": "centrifugal_pump_manual.pdf"
+  },
+  {
+   "key": "centrifugal_pump_manual.pdf:Safety > Hazardous fluids",
+   "document": "centrifugal_pump_manual.pdf"
+  },
+  {
+   "key": "centrifugal_pump_manual.pdf:Installation > Foundation and alignment",
+   "document": "centrifugal_pump_manual.pdf"
+  },
+  {
+   "key": "centrifugal_pump_manual.pdf:Installation > Suction piping",
+   "document": "centrifugal_pump_manual.pdf"
+  },
+  {
+   "key": "centrifugal_pump_manual.pdf:Troubleshooting > Low flow",
+   "document": "centrifugal_pump_manual.pdf"
+  },
+  {
+   "key": "centrifugal_pump_manual.pdf:Troubleshooting > Cavitation noise",
+   "document": "centrifugal_pump_manual.pdf"
+  },
+  {
+   "key": "centrifugal_pump_manual.pdf:Troubleshooting > Seal leakage",
+   "document": "centrifugal_pump_manual.pdf"
+  },
+  {
+   "key": "centrifugal_pump_manual.pdf:Troubleshooting > Bearing overheating",
+   "document": "centrifugal_pump_manual.pdf"
+  },
+  {
+   "key": "centrifugal_pump_manual.pdf:Maintenance > Mechanical seals",
+   "document": "centrifugal_pump_manual.pdf"
+  },
+  {
+   "key": "centrifugal_pump_manual.pdf:Maintenance > Impeller inspection",
+   "document": "centrifugal_pump_manual.pdf"
+  },
+  {
+   "key": "centrifugal_pump_manual.pdf:Maintenance > Lubrication",
+   "document": "centrifugal_pump_manual.pdf"
+  },
+  {
+   "key": "centrifugal_pump_manual.pdf:Maintenance > Storage",
+   "document": "centrifugal_pump_manual.pdf"
+  },
+  {
+   "key": "centrifugal_pump_manual.pdf:Maintenance > Startup checks",
+   "document": "centrifugal_pump_manual.pdf"
+  },
+  {
+   "key": "gearbox_conveyor_manual.pdf:Safety > Lockout for conveyors",
+   "document": "gearbox_conveyor_manual.pdf"
+  },
+  {
+   "key": "gearbox_conveyor_manual.pdf:Safety > Guards",
+   "document": "gearbox_conveyor_manual.pdf"
+  },
+  {
+   "key": "gearbox_conveyor_manual.pdf:Installation > Gearbox mounting",
+   "document": "gearbox_conveyor_manual.pdf"
+  },
+  {
+   "key": "gearbox_conveyor_manual.pdf:Installation > Belt tracking",
+   "document": "gearbox_conveyor_manual.pdf"
+  },
+  {
+   "key": "gearbox_conveyor_manual.pdf:Troubleshooting > Belt slippage",
+   "document": "gearbox_conveyor_manual.pdf"
+  },
+  {
+   "key": "gearbox_conveyor_manual.pdf:Troubleshooting > Gearbox overheating",
+   "document": "gearbox_conveyor_manual.pdf"
+  },
+  {
+   "key": "gearbox_conveyor_manual.pdf:Troubleshooting > Oil leakage",
+   "document": "gearbox_conveyor_manual.pdf"
+  },
+  {
+   "key": "gearbox_conveyor_manual.pdf:Troubleshooting > Chain wear",
+   "document": "gearbox_conveyor_manual.pdf"
+  },
+  {
+   "key": "gearbox_conveyor_manual.pdf:Maintenance > Gear oil change",
+   "document": "gearbox_conveyor_manual.pdf"
+  },
+  {
+   "key": "gearbox_conveyor_manual.pdf:Maintenance > Roller bearings",
+   "document": "gearbox_conveyor_manual.pdf"
+  },
+  {
+   "key": "gearbox_conveyor_manual.pdf:Maintenance > Belt splice",
+   "document": "gearbox_conveyor_manual.pdf"
+  },
+  {
+   "key": "gearbox_conveyor_manual.pdf:Maintenance > Torque arm",
+   "document": "gearbox_conveyor_manual.pdf"
+  }
+ ],
+ "entities": [
+  {
+   "name": "1 000 hour",
+   "type": "safety"
+  },
+  {
+   "name": "50 hour",
+   "type": "safety"
+  },
+  {
+   "name": "50c",
+   "type": "safety"
+  },
+  {
+   "name": "air",
+   "type": "cause"
+  },
+  {
+   "name": "air pocket",
+   "type": "symptom"
+  },
+  {
+   "name": "air pressure",
+   "type": "component"
+  },
+  {
+   "name": "air receiver inspection",
+   "type": "action"
+  },
+  {
+   "name": "alignment",
+   "type": "component"
+  },
+  {
+   "name": "ambient",
+   "type": "component"
+  },
+  {
+   "name": "ambient temperature",
+   "type": "safety"
+  },
+  {
+   "name": "base",
+   "type": "component"
+  },
+  {
+   "name": "baseplate",
+   "type": "component"
+  },
+  {
+   "name": "bearing",
+   "type": "component"
+  },
+  {
+   "name": "bearing damage",
+   "type": "cause"
+  },
+  {
+   "name": "bearing housing",
+   "type": "component"
+  },
+  {
+   "name": "bearing housing temperature",
+   "type": "symptom"
+  },
+  {
+   "name": "belt",
+   "type": "component"
+  },
+  {
+   "name": "belt deflection",
+   "type": "symptom"
+  },
+  {
+   "name": "belt splice",
+   "type": "component"
+  },
+  {
+   "name": "belt tracking",
+   "type": "action"
+  },
+  {
+   "name": "bent shaft",
+   "type": "cause"
+  },
+  {
+   "name": "blocked breather",
+   "type": "cause"
+  },
+  {
+   "name": "blocked strainer",
+   "type": "cause"
+  },
+  {
+   "name": "blocked ventilation passage",
+   "type": "cause"
+  },
+  {
+   "name": "breather",
+   "type": "component"
+  },
+  {
+   "name": "casing",
+   "type": "component"
+  },
+  {
+   "name": "cavitation noise",
+   "type": "symptom"
+  },
+  {
+   "name": "certified technician",
+   "type": "material"
+  },
+  {
+   "name": "chain",
+   "type": "component"
+  },
+  {
+   "name": "chain stretch",
+   "type": "symptom"
+  },
+  {
+   "name": "circuit",
+   "type": "component"
+  },
+  {
+   "name": "competent person",
+   "type": "component"
+  },
+  {
+   "name": "compressor",
+   "type": "component"
+  },
+  {
+   "name": "condensate drain",
+   "type": "component"
+  },
+  {
+   "name": "contaminated lubricant",
+   "type": "cause"
+  },
+  {
+   "name": "contamination",
+   "type": "cause"
+  },
+  {
+   "name": "conveyor",
+   "type": "component"
+  },
+  {
+   "name": "cooler fin",
+   "type": "component"
+  },
+  {
+   "name": "cooling fin",
+   "type": "component"
+  },
+  {
+   "name": "coupling",
+   "type": "component"
+  },
+  {
+   "name": "crack",
+   "type": "symptom"
+  },
+  {
+   "name": "crackling or gravel-like noise",
+   "type": "symptom"
+  },
+  {
+   "name": "crankcase oil",
+   "type": "component"
+  },
+  {
+   "name": "debris",
+   "type": "material"
+  },
+  {
+   "name": "discharge pressure",
+   "type": "symptom"
+  },
+  {
+   "name": "discharge temperature",
+   "type": "symptom"
+  },
+  {
+   "name": "discharge valve",
+   "type": "component"
+  },
+  {
+   "name": "drain",
+   "type": "action"
+  },
+  {
+   "name": "drain valve",
+   "type": "component"
+  },
+  {
+   "name": "drip tray",
+   "type": "component"
+  },
+  {
+   "name": "drive",
+   "type": "component"
+  },
+  {
+   "name": "drive pulley",
+   "type": "component"
+  },
+  {
+   "name": "driven load",
+   "type": "component"
+  },
+  {
+   "name": "driver",
+   "type": "component"
+  },
+  {
+   "name": "dust",
+   "type": "material"
+  },
+  {
+   "name": "elastomer",
+   "type": "component"
+  },
+  {
+   "name": "electrical power",
+   "type": "safety"
+  },
+  {
+   "name": "emergency stop cord",
+   "type": "safety"
+  },
+  {
+   "name": "erosion",
+   "type": "symptom"
+  },
+  {
+   "name": "excessive play",
+   "type": "symptom"
+  },
+  {
+   "name": "excessive vibration",
+   "type": "symptom"
+  },
+  {
+   "name": "exposed fabric",
+   "type": "symptom"
+  },
+  {
+   "name": "failing bearing",
+   "type": "cause"
+  },
+  {
+   "name": "fan shroud",
+   "type": "component"
+  },
+  {
+   "name": "flat surface",
+   "type": "component"
+  },
+  {
+   "name": "floor drain",
+   "type": "component"
+  },
+  {
+   "name": "foot bolt",
+   "type": "component"
+  },
+  {
+   "name": "foot-mounting bolt",
+   "type": "component"
+  },
+  {
+   "name": "foundation",
+   "type": "component"
+  },
+  {
+   "name": "gauge",
+   "type": "component"
+  },
+  {
+   "name": "gear",
+   "type": "component"
+  },
+  {
+   "name": "gear oil change",
+   "type": "action"
+  },
+  {
+   "name": "gearbox",
+   "type": "component"
+  },
+  {
+   "name": "grease",
+   "type": "material"
+  },
+  {
+   "name": "grinding noise",
+   "type": "symptom"
+  },
+  {
+   "name": "guard",
+   "type": "component"
+  },
+  {
+   "name": "heat",
+   "type": "symptom"
+  },
+  {
+   "name": "high-pitched whine",
+   "type": "symptom"
+  },
+  {
+   "name": "imbalance",
+   "type": "symptom"
+  },
+  {
+   "name": "impeller",
+   "type": "component"
+  },
+  {
+   "name": "installation drawing",
+   "type": "material"
+  },
+  {
+   "name": "insulation",
+   "type": "component"
+  },
+  {
+   "name": "intake filter",
+   "type": "component"
+  },
+  {
+   "name": "iso vg 100 compressor oil",
+   "type": "material"
+  },
+  {
+   "name": "iso vg 46 oil",
+   "type": "material"
+  },
+  {
+   "name": "leak in the air system",
+   "type": "cause"
+  },
+  {
+   "name": "leak test",
+   "type": "action"
+  },
+  {
+   "name": "leakage",
+   "type": "symptom"
+  },
+  {
+   "name": "lifted edge",
+   "type": "symptom"
+  },
+  {
+   "name": "lip seal",
+   "type": "component"
+  },
+  {
+   "name": "lithium complex grease",
+   "type": "material"
+  },
+  {
+   "name": "load current",
+   "type": "component"
+  },
+  {
+   "name": "lock out",
+   "type": "action"
+  },
+  {
+   "name": "loose foot mounting",
+   "type": "cause"
+  },
+  {
+   "name": "loose rotor component",
+   "type": "cause"
+  },
+  {
+   "name": "low flow",
+   "type": "symptom"
+  },
+  {
+   "name": "low supply voltage",
+   "type": "cause"
+  },
+  {
+   "name": "lubricant",
+   "type": "component"
+  },
+  {
+   "name": "maintenance schedule",
+   "type": "material"
+  },
+  {
+   "name": "mechanical seal",
+   "type": "component"
+  },
+  {
+   "name": "mineral oil",
+   "type": "material"
+  },
+  {
+   "name": "misalignment",
+   "type": "cause"
+  },
+  {
+   "name": "motor",
+   "type": "component"
+  },
+  {
+   "name": "motor frame size",
+   "type": "material"
+  },
+  {
+   "name": "motor housing",
+   "type": "component"
+  },
+  {
+   "name": "motor nameplate",
+   "type": "component"
+  },
+  {
+   "name": "motor shaft",
+   "type": "component"
+  },
+  {
+   "name": "nameplate drawing",
+   "type": "material"
+  },
+  {
+   "name": "nameplate full-load amperage",
+   "type": "component"
+  },
+  {
+   "name": "net positive suction head",
+   "type": "component"
+  },
+  {
+   "name": "noise",
+   "type": "symptom"
+  },
+  {
+   "name": "noise source",
+   "type": "component"
+  },
+  {
+   "name": "oil carryover",
+   "type": "symptom"
+  },
+  {
+   "name": "oil change",
+   "type": "action"
+  },
+  {
+   "name": "oil level",
+   "type": "symptom"
+  },
+  {
+   "name": "oil level mark",
+   "type": "material"
+  },
+  {
+   "name": "oil sump temperature",
+   "type": "symptom"
+  },
+  {
+   "name": "oil-lubricated bearing",
+   "type": "component"
+  },
+  {
+   "name": "oil-water separator",
+   "type": "component"
+  },
+  {
+   "name": "output shaft seal",
+   "type": "component"
+  },
+  {
+   "name": "overfilled crankcase",
+   "type": "cause"
+  },
+  {
+   "name": "overheating",
+   "type": "symptom"
+  },
+  {
+   "name": "partially closed discharge valve",
+   "type": "cause"
+  },
+  {
+   "name": "pinch point",
+   "type": "component"
+  },
+  {
+   "name": "pipework",
+   "type": "component"
+  },
+  {
+   "name": "piston ring set",
+   "type": "component"
+  },
+  {
+   "name": "pressure drop",
+   "type": "material"
+  },
+  {
+   "name": "product safety data sheet",
+   "type": "material"
+  },
+  {
+   "name": "protective equipment",
+   "type": "safety"
+  },
+  {
+   "name": "pump",
+   "type": "component"
+  },
+  {
+   "name": "pump casing",
+   "type": "component"
+  },
+  {
+   "name": "receiver",
+   "type": "component"
+  },
+  {
+   "name": "replace bearing",
+   "type": "action"
+  },
+  {
+   "name": "return roller",
+   "type": "component"
+  },
+  {
+   "name": "rhythmic knocking",
+   "type": "symptom"
+  },
+  {
+   "name": "roller bearing",
+   "type": "component"
+  },
+  {
+   "name": "rumbling noise",
+   "type": "symptom"
+  },
+  {
+   "name": "rust inhibitor",
+   "type": "material"
+  },
+  {
+   "name": "safety valve",
+   "type": "component"
+  },
+  {
+   "name": "seal",
+   "type": "component"
+  },
+  {
+   "name": "seal cartridge",
+   "type": "component"
+  },
+  {
+   "name": "shaft",
+   "type": "component"
+  },
+  {
+   "name": "shaft is scored",
+   "type": "symptom"
+  },
+  {
+   "name": "shaft misalignment",
+   "type": "cause"
+  },
+  {
+   "name": "shaft sleeve",
+   "type": "component"
+  },
+  {
+   "name": "short cycling",
+   "type": "symptom"
+  },
+  {
+   "name": "sight glass",
+   "type": "component"
+  },
+  {
+   "name": "silicone grease",
+   "type": "material"
+  },
+  {
+   "name": "sprocket",
+   "type": "component"
+  },
+  {
+   "name": "storage",
+   "type": "action"
+  },
+  {
+   "name": "stored belt tension",
+   "type": "safety"
+  },
+  {
+   "name": "straight run",
+   "type": "material"
+  },
+  {
+   "name": "strainer differential pressure",
+   "type": "component"
+  },
+  {
+   "name": "suction and discharge isolation valve",
+   "type": "component"
+  },
+  {
+   "name": "suction pipe",
+   "type": "component"
+  },
+  {
+   "name": "suction tank level",
+   "type": "component"
+  },
+  {
+   "name": "suction valve",
+   "type": "component"
+  },
+  {
+   "name": "supply voltage",
+   "type": "component"
+  },
+  {
+   "name": "surface temperature",
+   "type": "component"
+  },
+  {
+   "name": "sustained overload",
+   "type": "cause"
+  },
+  {
+   "name": "synthetic gear oil",
+   "type": "material"
+  },
+  {
+   "name": "terminal",
+   "type": "component"
+  },
+  {
+   "name": "torque arm bolt",
+   "type": "component"
+  },
+  {
+   "name": "unbalanced coupling",
+   "type": "cause"
+  },
+  {
+   "name": "undersized receiver",
+   "type": "cause"
+  },
+  {
+   "name": "valve",
+   "type": "component"
+  },
+  {
+   "name": "valve plate",
+   "type": "component"
+  },
+  {
+   "name": "vane tip",
+   "type": "component"
+  },
+  {
+   "name": "vent",
+   "type": "action"
+  },
+  {
+   "name": "visible groove",
+   "type": "symptom"
+  },
+  {
+   "name": "wall thickness check",
+   "type": "action"
+  },
+  {
+   "name": "warm the gearbox",
+   "type": "action"
+  },
+  {
+   "name": "winding temperature",
+   "type": "component"
+  },
+  {
+   "name": "worn",
+   "type": "symptom"
+  },
+  {
+   "name": "worn bearing",
+   "type": "cause"
+  },
+  {
+   "name": "worn impeller",
+   "type": "cause"
+  },
+  {
+   "name": "worn piston ring",
+   "type": "cause"
+  },
+  {
+   "name": "wrong frequency",
+   "type": "cause"
+  },
+  {
+   "name": "wrong voltage",
+   "type": "cause"
+  }
+ ],
+ "mentions": [
+  {
+   "entity": "condensate drain",
+   "passage": "air_compressor_manual.pdf:Installation > Condensate drain"
+  },
+  {
+   "entity": "receiver",
+   "passage": "air_compressor_manual.pdf:Installation > Condensate drain"
+  },
+  {
+   "entity": "oil-water separator",
+   "passage": "air_compressor_manual.pdf:Installation > Condensate drain"
+  },
+  {
+   "entity": "compressor",
+   "passage": "air_compressor_manual.pdf:Installation > Location"
+  },
+  {
+   "entity": "ambient temperature",
+   "passage": "air_compressor_manual.pdf:Installation > Location"
+  },
+  {
+   "entity": "belt",
+   "passage": "air_compressor_manual.pdf:Maintenance > Belt tension"
+  },
+  {
+   "entity": "belt deflection",
+   "passage": "air_compressor_manual.pdf:Maintenance > Belt tension"
+  },
+  {
+   "entity": "oil change",
+   "passage": "air_compressor_manual.pdf:Maintenance > Oil change"
+  },
+  {
+   "entity": "crankcase oil",
+   "passage": "air_compressor_manual.pdf:Maintenance > Oil change"
+  },
+  {
+   "entity": "iso vg 100 compressor oil",
+   "passage": "air_compressor_manual.pdf:Maintenance > Oil change"
+  },
+  {
+   "entity": "air receiver inspection",
+   "passage": "air_compressor_manual.pdf:Maintenance > Receiver inspection"
+  },
+  {
+   "entity": "wall thickness check",
+   "passage": "air_compressor_manual.pdf:Maintenance > Receiver inspection"
+  },
+  {
+   "entity": "competent person",
+   "passage": "air_compressor_manual.pdf:Maintenance > Receiver inspection"
+  },
+  {
+   "entity": "valve plate",
+   "passage": "air_compressor_manual.pdf:Maintenance > Valve inspection"
+  },
+  {
+   "entity": "visible groove",
+   "passage": "air_compressor_manual.pdf:Maintenance > Valve inspection"
+  },
+  {
+   "entity": "air pressure",
+   "passage": "air_compressor_manual.pdf:Safety > Depressurizing"
+  },
+  {
+   "entity": "receiver",
+   "passage": "air_compressor_manual.pdf:Safety > Depressurizing"
+  },
+  {
+   "entity": "gauge",
+   "passage": "air_compressor_manual.pdf:Safety > Depressurizing"
+  },
+  {
+   "entity": "drain valve",
+   "passage": "air_compressor_manual.pdf:Safety > Depressurizing"
+  },
+  {
+   "entity": "safety valve",
+   "passage": "air_compressor_manual.pdf:Safety > Pressure relief"
+  },
+  {
+   "entity": "certified technician",
+   "passage": "air_compressor_manual.pdf:Safety > Pressure relief"
+  },
+  {
+   "entity": "discharge temperature",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Compressor overheating"
+  },
+  {
+   "entity": "cooler fin",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Compressor overheating"
+  },
+  {
+   "entity": "oil level",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Compressor overheating"
+  },
+  {
+   "entity": "valve",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Compressor overheating"
+  },
+  {
+   "entity": "oil carryover",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Excess oil carryover"
+  },
+  {
+   "entity": "worn piston ring",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Excess oil carryover"
+  },
+  {
+   "entity": "overfilled crankcase",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Excess oil carryover"
+  },
+  {
+   "entity": "blocked breather",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Excess oil carryover"
+  },
+  {
+   "entity": "oil level",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Excess oil carryover"
+  },
+  {
+   "entity": "short cycling",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Frequent cycling"
+  },
+  {
+   "entity": "leak in the air system",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Frequent cycling"
+  },
+  {
+   "entity": "undersized receiver",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Frequent cycling"
+  },
+  {
+   "entity": "leak test",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Frequent cycling"
+  },
+  {
+   "entity": "pressure drop",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Frequent cycling"
+  },
+  {
+   "entity": "receiver",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Slow pressure build-up"
+  },
+  {
+   "entity": "intake filter",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Slow pressure build-up"
+  },
+  {
+   "entity": "valve plate",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Slow pressure build-up"
+  },
+  {
+   "entity": "piston ring set",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Slow pressure build-up"
+  },
+  {
+   "entity": "baseplate",
+   "passage": "centrifugal_pump_manual.pdf:Installation > Foundation and alignment"
+  },
+  {
+   "entity": "foundation",
+   "passage": "centrifugal_pump_manual.pdf:Installation > Foundation and alignment"
+  },
+  {
+   "entity": "coupling",
+   "passage": "centrifugal_pump_manual.pdf:Installation > Foundation and alignment"
+  },
+  {
+   "entity": "pipework",
+   "passage": "centrifugal_pump_manual.pdf:Installation > Foundation and alignment"
+  },
+  {
+   "entity": "suction pipe",
+   "passage": "centrifugal_pump_manual.pdf:Installation > Suction piping"
+  },
+  {
+   "entity": "pump",
+   "passage": "centrifugal_pump_manual.pdf:Installation > Suction piping"
+  },
+  {
+   "entity": "air pocket",
+   "passage": "centrifugal_pump_manual.pdf:Installation > Suction piping"
+  },
+  {
+   "entity": "straight run",
+   "passage": "centrifugal_pump_manual.pdf:Installation > Suction piping"
+  },
+  {
+   "entity": "impeller",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Impeller inspection"
+  },
+  {
+   "entity": "erosion",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Impeller inspection"
+  },
+  {
+   "entity": "crack",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Impeller inspection"
+  },
+  {
+   "entity": "vane tip",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Impeller inspection"
+  },
+  {
+   "entity": "oil-lubricated bearing",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Lubrication"
+  },
+  {
+   "entity": "iso vg 46 oil",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Lubrication"
+  },
+  {
+   "entity": "sight glass",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Lubrication"
+  },
+  {
+   "entity": "seal cartridge",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Mechanical seals"
+  },
+  {
+   "entity": "shaft sleeve",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Mechanical seals"
+  },
+  {
+   "entity": "elastomer",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Mechanical seals"
+  },
+  {
+   "entity": "mineral oil",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Mechanical seals"
+  },
+  {
+   "entity": "silicone grease",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Mechanical seals"
+  },
+  {
+   "entity": "pump",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Startup checks"
+  },
+  {
+   "entity": "discharge pressure",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Startup checks"
+  },
+  {
+   "entity": "discharge valve",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Startup checks"
+  },
+  {
+   "entity": "suction valve",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Startup checks"
+  },
+  {
+   "entity": "casing",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Storage"
+  },
+  {
+   "entity": "shaft",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Storage"
+  },
+  {
+   "entity": "rust inhibitor",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Storage"
+  },
+  {
+   "entity": "storage",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Storage"
+  },
+  {
+   "entity": "leakage",
+   "passage": "centrifugal_pump_manual.pdf:Safety > Hazardous fluids"
+  },
+  {
+   "entity": "protective equipment",
+   "passage": "centrifugal_pump_manual.pdf:Safety > Hazardous fluids"
+  },
+  {
+   "entity": "product safety data sheet",
+   "passage": "centrifugal_pump_manual.pdf:Safety > Hazardous fluids"
+  },
+  {
+   "entity": "drip tray",
+   "passage": "centrifugal_pump_manual.pdf:Safety > Hazardous fluids"
+  },
+  {
+   "entity": "floor drain",
+   "passage": "centrifugal_pump_manual.pdf:Safety > Hazardous fluids"
+  },
+  {
+   "entity": "suction and discharge isolation valve",
+   "passage": "centrifugal_pump_manual.pdf:Safety > Isolation"
+  },
+  {
+   "entity": "driver",
+   "passage": "centrifugal_pump_manual.pdf:Safety > Isolation"
+  },
+  {
+   "entity": "pump casing",
+   "passage": "centrifugal_pump_manual.pdf:Safety > Isolation"
+  },
+  {
+   "entity": "vent",
+   "passage": "centrifugal_pump_manual.pdf:Safety > Isolation"
+  },
+  {
+   "entity": "drain",
+   "passage": "centrifugal_pump_manual.pdf:Safety > Isolation"
+  },
+  {
+   "entity": "surface temperature",
+   "passage": "centrifugal_pump_manual.pdf:Safety > Isolation"
+  },
+  {
+   "entity": "50c",
+   "passage": "centrifugal_pump_manual.pdf:Safety > Isolation"
+  },
+  {
+   "entity": "bearing housing temperature",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Bearing overheating"
+  },
+  {
+   "entity": "misalignment",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Bearing overheating"
+  },
+  {
+   "entity": "contaminated lubricant",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Bearing overheating"
+  },
+  {
+   "entity": "alignment",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Bearing overheating"
+  },
+  {
+   "entity": "lubricant",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Bearing overheating"
+  },
+  {
+   "entity": "cavitation noise",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Cavitation noise"
+  },
+  {
+   "entity": "crackling or gravel-like noise",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Cavitation noise"
+  },
+  {
+   "entity": "net positive suction head",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Cavitation noise"
+  },
+  {
+   "entity": "suction tank level",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Cavitation noise"
+  },
+  {
+   "entity": "low flow",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Low flow"
+  },
+  {
+   "entity": "partially closed discharge valve",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Low flow"
+  },
+  {
+   "entity": "worn impeller",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Low flow"
+  },
+  {
+   "entity": "air",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Low flow"
+  },
+  {
+   "entity": "blocked strainer",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Low flow"
+  },
+  {
+   "entity": "strainer differential pressure",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Low flow"
+  },
+  {
+   "entity": "seal",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Seal leakage"
+  },
+  {
+   "entity": "mechanical seal",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Seal leakage"
+  },
+  {
+   "entity": "worn",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Seal leakage"
+  },
+  {
+   "entity": "shaft is scored",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Seal leakage"
+  },
+  {
+   "entity": "foot-mounting bolt",
+   "passage": "electric_motor_manual.pdf:Installation"
+  },
+  {
+   "entity": "motor",
+   "passage": "electric_motor_manual.pdf:Installation"
+  },
+  {
+   "entity": "base",
+   "passage": "electric_motor_manual.pdf:Installation"
+  },
+  {
+   "entity": "motor shaft",
+   "passage": "electric_motor_manual.pdf:Installation"
+  },
+  {
+   "entity": "driven load",
+   "passage": "electric_motor_manual.pdf:Installation"
+  },
+  {
+   "entity": "coupling",
+   "passage": "electric_motor_manual.pdf:Installation"
+  },
+  {
+   "entity": "supply voltage",
+   "passage": "electric_motor_manual.pdf:Installation"
+  },
+  {
+   "entity": "motor nameplate",
+   "passage": "electric_motor_manual.pdf:Installation"
+  },
+  {
+   "entity": "installation drawing",
+   "passage": "electric_motor_manual.pdf:Installation"
+  },
+  {
+   "entity": "bearing",
+   "passage": "electric_motor_manual.pdf:Maintenance > Bearings"
+  },
+  {
+   "entity": "maintenance schedule",
+   "passage": "electric_motor_manual.pdf:Maintenance > Bearings"
+  },
+  {
+   "entity": "excessive play",
+   "passage": "electric_motor_manual.pdf:Maintenance > Bearings"
+  },
+  {
+   "entity": "noise",
+   "passage": "electric_motor_manual.pdf:Maintenance > Bearings"
+  },
+  {
+   "entity": "heat",
+   "passage": "electric_motor_manual.pdf:Maintenance > Bearings"
+  },
+  {
+   "entity": "imbalance",
+   "passage": "electric_motor_manual.pdf:Maintenance > Bearings"
+  },
+  {
+   "entity": "replace bearing",
+   "passage": "electric_motor_manual.pdf:Maintenance > Bearings"
+  },
+  {
+   "entity": "motor frame size",
+   "passage": "electric_motor_manual.pdf:Maintenance > Bearings"
+  },
+  {
+   "entity": "bearing",
+   "passage": "electric_motor_manual.pdf:Maintenance > Lubrication"
+  },
+  {
+   "entity": "grease",
+   "passage": "electric_motor_manual.pdf:Maintenance > Lubrication"
+  },
+  {
+   "entity": "motor",
+   "passage": "electric_motor_manual.pdf:Maintenance > Lubrication"
+  },
+  {
+   "entity": "motor",
+   "passage": "electric_motor_manual.pdf:Safety"
+  },
+  {
+   "entity": "electrical power",
+   "passage": "electric_motor_manual.pdf:Safety"
+  },
+  {
+   "entity": "circuit",
+   "passage": "electric_motor_manual.pdf:Safety"
+  },
+  {
+   "entity": "terminal",
+   "passage": "electric_motor_manual.pdf:Safety"
+  },
+  {
+   "entity": "motor housing",
+   "passage": "electric_motor_manual.pdf:Safety"
+  },
+  {
+   "entity": "guard",
+   "passage": "electric_motor_manual.pdf:Safety"
+  },
+  {
+   "entity": "excessive vibration",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Excessive vibration"
+  },
+  {
+   "entity": "shaft misalignment",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Excessive vibration"
+  },
+  {
+   "entity": "unbalanced coupling",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Excessive vibration"
+  },
+  {
+   "entity": "loose foot mounting",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Excessive vibration"
+  },
+  {
+   "entity": "worn bearing",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Excessive vibration"
+  },
+  {
+   "entity": "alignment",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Excessive vibration"
+  },
+  {
+   "entity": "coupling",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Excessive vibration"
+  },
+  {
+   "entity": "bearing",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Excessive vibration"
+  },
+  {
+   "entity": "overheating",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "entity": "sustained overload",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "entity": "blocked ventilation passage",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "entity": "low supply voltage",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "entity": "failing bearing",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "entity": "load current",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "entity": "nameplate full-load amperage",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "entity": "dust",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "entity": "debris",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "entity": "cooling fin",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "entity": "fan shroud",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "entity": "winding temperature",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "entity": "ambient",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "entity": "insulation",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "entity": "grinding noise",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "entity": "rumbling noise",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "entity": "bearing damage",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "entity": "contamination",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "entity": "high-pitched whine",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "entity": "wrong voltage",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "entity": "wrong frequency",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "entity": "rhythmic knocking",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "entity": "bent shaft",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "entity": "loose rotor component",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "entity": "noise source",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "entity": "bearing housing",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "entity": "belt tracking",
+   "passage": "gearbox_conveyor_manual.pdf:Installation > Belt tracking"
+  },
+  {
+   "entity": "conveyor",
+   "passage": "gearbox_conveyor_manual.pdf:Installation > Belt tracking"
+  },
+  {
+   "entity": "return roller",
+   "passage": "gearbox_conveyor_manual.pdf:Installation > Belt tracking"
+  },
+  {
+   "entity": "gearbox",
+   "passage": "gearbox_conveyor_manual.pdf:Installation > Gearbox mounting"
+  },
+  {
+   "entity": "foot bolt",
+   "passage": "gearbox_conveyor_manual.pdf:Installation > Gearbox mounting"
+  },
+  {
+   "entity": "flat surface",
+   "passage": "gearbox_conveyor_manual.pdf:Installation > Gearbox mounting"
+  },
+  {
+   "entity": "nameplate drawing",
+   "passage": "gearbox_conveyor_manual.pdf:Installation > Gearbox mounting"
+  },
+  {
+   "entity": "belt splice",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Belt splice"
+  },
+  {
+   "entity": "lifted edge",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Belt splice"
+  },
+  {
+   "entity": "exposed fabric",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Belt splice"
+  },
+  {
+   "entity": "gear oil change",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Gear oil change"
+  },
+  {
+   "entity": "synthetic gear oil",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Gear oil change"
+  },
+  {
+   "entity": "gearbox",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Gear oil change"
+  },
+  {
+   "entity": "oil level mark",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Gear oil change"
+  },
+  {
+   "entity": "warm the gearbox",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Gear oil change"
+  },
+  {
+   "entity": "roller bearing",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Roller bearings"
+  },
+  {
+   "entity": "lithium complex grease",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Roller bearings"
+  },
+  {
+   "entity": "torque arm bolt",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Torque arm"
+  },
+  {
+   "entity": "50 hour",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Torque arm"
+  },
+  {
+   "entity": "1 000 hour",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Torque arm"
+  },
+  {
+   "entity": "guard",
+   "passage": "gearbox_conveyor_manual.pdf:Safety > Guards"
+  },
+  {
+   "entity": "conveyor",
+   "passage": "gearbox_conveyor_manual.pdf:Safety > Guards"
+  },
+  {
+   "entity": "emergency stop cord",
+   "passage": "gearbox_conveyor_manual.pdf:Safety > Guards"
+  },
+  {
+   "entity": "lock out",
+   "passage": "gearbox_conveyor_manual.pdf:Safety > Lockout for conveyors"
+  },
+  {
+   "entity": "drive",
+   "passage": "gearbox_conveyor_manual.pdf:Safety > Lockout for conveyors"
+  },
+  {
+   "entity": "belt",
+   "passage": "gearbox_conveyor_manual.pdf:Safety > Lockout for conveyors"
+  },
+  {
+   "entity": "chain",
+   "passage": "gearbox_conveyor_manual.pdf:Safety > Lockout for conveyors"
+  },
+  {
+   "entity": "conveyor",
+   "passage": "gearbox_conveyor_manual.pdf:Safety > Lockout for conveyors"
+  },
+  {
+   "entity": "pinch point",
+   "passage": "gearbox_conveyor_manual.pdf:Safety > Lockout for conveyors"
+  },
+  {
+   "entity": "stored belt tension",
+   "passage": "gearbox_conveyor_manual.pdf:Safety > Lockout for conveyors"
+  },
+  {
+   "entity": "belt",
+   "passage": "gearbox_conveyor_manual.pdf:Troubleshooting > Belt slippage"
+  },
+  {
+   "entity": "drive pulley",
+   "passage": "gearbox_conveyor_manual.pdf:Troubleshooting > Belt slippage"
+  },
+  {
+   "entity": "chain stretch",
+   "passage": "gearbox_conveyor_manual.pdf:Troubleshooting > Chain wear"
+  },
+  {
+   "entity": "chain",
+   "passage": "gearbox_conveyor_manual.pdf:Troubleshooting > Chain wear"
+  },
+  {
+   "entity": "sprocket",
+   "passage": "gearbox_conveyor_manual.pdf:Troubleshooting > Chain wear"
+  },
+  {
+   "entity": "oil sump temperature",
+   "passage": "gearbox_conveyor_manual.pdf:Troubleshooting > Gearbox overheating"
+  },
+  {
+   "entity": "oil level",
+   "passage": "gearbox_conveyor_manual.pdf:Troubleshooting > Gearbox overheating"
+  },
+  {
+   "entity": "gear",
+   "passage": "gearbox_conveyor_manual.pdf:Troubleshooting > Gearbox overheating"
+  },
+  {
+   "entity": "cooling fin",
+   "passage": "gearbox_conveyor_manual.pdf:Troubleshooting > Gearbox overheating"
+  },
+  {
+   "entity": "leakage",
+   "passage": "gearbox_conveyor_manual.pdf:Troubleshooting > Oil leakage"
+  },
+  {
+   "entity": "output shaft seal",
+   "passage": "gearbox_conveyor_manual.pdf:Troubleshooting > Oil leakage"
+  },
+  {
+   "entity": "lip seal",
+   "passage": "gearbox_conveyor_manual.pdf:Troubleshooting > Oil leakage"
+  },
+  {
+   "entity": "breather",
+   "passage": "gearbox_conveyor_manual.pdf:Troubleshooting > Oil leakage"
+  }
+ ],
+ "relations": [
+  {
+   "source": "ambient temperature",
+   "relation": "AFFECTS",
+   "target": "compressor",
+   "quote": "Install the compressor in a room with an ambient temperature between 5C and 40C",
+   "passage": "air_compressor_manual.pdf:Installation > Location"
+  },
+  {
+   "source": "crankcase oil",
+   "relation": "REQUIRES",
+   "target": "iso vg 100 compressor oil",
+   "quote": "using ISO VG 100 compressor oil",
+   "passage": "air_compressor_manual.pdf:Maintenance > Oil change"
+  },
+  {
+   "source": "air receiver inspection",
+   "relation": "REQUIRES",
+   "target": "wall thickness check",
+   "quote": "including a wall thickness check",
+   "passage": "air_compressor_manual.pdf:Maintenance > Receiver inspection"
+  },
+  {
+   "source": "air receiver inspection",
+   "relation": "PART_OF",
+   "target": "competent person",
+   "quote": "Have the air receiver inspected by a competent person",
+   "passage": "air_compressor_manual.pdf:Maintenance > Receiver inspection"
+  },
+  {
+   "source": "visible groove",
+   "relation": "CAUSES",
+   "target": "valve plate",
+   "quote": "Replace any plate with a visible groove",
+   "passage": "air_compressor_manual.pdf:Maintenance > Valve inspection"
+  },
+  {
+   "source": "air pressure",
+   "relation": "AFFECTS",
+   "target": "receiver",
+   "quote": "Release all air pressure from the receiver",
+   "passage": "air_compressor_manual.pdf:Safety > Depressurizing"
+  },
+  {
+   "source": "safety valve",
+   "relation": "FIXED_BY",
+   "target": "certified technician",
+   "quote": "its set point may only be changed by a certified technician",
+   "passage": "air_compressor_manual.pdf:Safety > Pressure relief"
+  },
+  {
+   "source": "discharge temperature",
+   "relation": "AFFECTS",
+   "target": "cooler fin",
+   "quote": "A discharge temperature above 120C points to a dirty cooler, a low oil level or a failing valve.",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Compressor overheating"
+  },
+  {
+   "source": "discharge temperature",
+   "relation": "AFFECTS",
+   "target": "oil level",
+   "quote": "A discharge temperature above 120C points to a dirty cooler, a low oil level or a failing valve.",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Compressor overheating"
+  },
+  {
+   "source": "discharge temperature",
+   "relation": "AFFECTS",
+   "target": "valve",
+   "quote": "A discharge temperature above 120C points to a dirty cooler, a low oil level or a failing valve.",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Compressor overheating"
+  },
+  {
+   "source": "worn piston ring",
+   "relation": "CAUSES",
+   "target": "oil carryover",
+   "quote": "Oil in the discharge air indicates worn piston rings,",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Excess oil carryover"
+  },
+  {
+   "source": "short cycling",
+   "relation": "CAUSES",
+   "target": "leak in the air system",
+   "quote": "Short cycling between load and unload usually means a leak in the air system or an undersized receiver.",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Frequent cycling"
+  },
+  {
+   "source": "short cycling",
+   "relation": "CAUSES",
+   "target": "undersized receiver",
+   "quote": "Short cycling between load and unload usually means a leak in the air system or an undersized receiver.",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Frequent cycling"
+  },
+  {
+   "source": "leak test",
+   "relation": "FIXED_BY",
+   "target": "short cycling",
+   "quote": "A leak test should show no pressure drop above 0.2 bar in ten minutes.",
+   "passage": "air_compressor_manual.pdf:Troubleshooting > Frequent cycling"
+  },
+  {
+   "source": "erosion",
+   "relation": "CAUSES",
+   "target": "impeller",
+   "quote": "Inspect the impeller at every 8,000 operating hours for erosion and cracks.",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Impeller inspection"
+  },
+  {
+   "source": "crack",
+   "relation": "CAUSES",
+   "target": "impeller",
+   "quote": "Inspect the impeller at every 8,000 operating hours for erosion and cracks.",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Impeller inspection"
+  },
+  {
+   "source": "vane tip",
+   "relation": "PART_OF",
+   "target": "impeller",
+   "quote": "replace it when the vane tips have lost more than 10 percent of their original thickness.",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Impeller inspection"
+  },
+  {
+   "source": "oil-lubricated bearing",
+   "relation": "REQUIRES",
+   "target": "iso vg 46 oil",
+   "quote": "Oil-lubricated bearings take ISO VG 46 oil",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Lubrication"
+  },
+  {
+   "source": "iso vg 46 oil",
+   "relation": "FIXED_BY",
+   "target": "oil-lubricated bearing",
+   "quote": "Oil-lubricated bearings take ISO VG 46 oil",
+   "passage": "centrifugal_pump_manual.pdf:Maintenance > Lubrication"
+  },
+  {
+   "source": "misalignment",
+   "relation": "CAUSES",
+   "target": "bearing housing temperature",
+   "quote": "A bearing housing temperature above 80C or a rise of more than 40C over ambient points to over-greasing, misalignment or contaminated lubricant.",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Bearing overheating"
+  },
+  {
+   "source": "contaminated lubricant",
+   "relation": "CAUSES",
+   "target": "bearing housing temperature",
+   "quote": "A bearing housing temperature above 80C or a rise of more than 40C over ambient points to over-greasing, misalignment or contaminated lubricant.",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Bearing overheating"
+  },
+  {
+   "source": "cavitation noise",
+   "relation": "AFFECTS",
+   "target": "crackling or gravel-like noise",
+   "quote": "A crackling or gravel-like noise at the inlet indicates cavitation.",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Cavitation noise"
+  },
+  {
+   "source": "net positive suction head",
+   "relation": "FIXED_BY",
+   "target": "cavitation noise",
+   "quote": "Confirm the available net positive suction head exceeds the required value by at least 0.5 m",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Cavitation noise"
+  },
+  {
+   "source": "suction tank level",
+   "relation": "FIXED_BY",
+   "target": "cavitation noise",
+   "quote": "raise the suction tank level",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Cavitation noise"
+  },
+  {
+   "source": "low flow",
+   "relation": "AFFECTS",
+   "target": "strainer differential pressure",
+   "quote": "Check the strainer differential pressure",
+   "passage": "centrifugal_pump_manual.pdf:Troubleshooting > Low flow"
+  },
+  {
+   "source": "motor shaft",
+   "relation": "PART_OF",
+   "target": "motor",
+   "quote": "Align the motor shaft with the driven load",
+   "passage": "electric_motor_manual.pdf:Installation"
+  },
+  {
+   "source": "excessive play",
+   "relation": "AFFECTS",
+   "target": "bearing",
+   "quote": "Inspect bearings for excessive play, noise, or heat",
+   "passage": "electric_motor_manual.pdf:Maintenance > Bearings"
+  },
+  {
+   "source": "noise",
+   "relation": "AFFECTS",
+   "target": "bearing",
+   "quote": "Inspect bearings for excessive play, noise, or heat",
+   "passage": "electric_motor_manual.pdf:Maintenance > Bearings"
+  },
+  {
+   "source": "heat",
+   "relation": "AFFECTS",
+   "target": "bearing",
+   "quote": "Inspect bearings for excessive play, noise, or heat",
+   "passage": "electric_motor_manual.pdf:Maintenance > Bearings"
+  },
+  {
+   "source": "motor",
+   "relation": "REQUIRES",
+   "target": "guard",
+   "quote": "Do not operate the motor with guards or covers removed.",
+   "passage": "electric_motor_manual.pdf:Safety"
+  },
+  {
+   "source": "shaft misalignment",
+   "relation": "CAUSES",
+   "target": "excessive vibration",
+   "quote": "caused by shaft misalignment",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Excessive vibration"
+  },
+  {
+   "source": "alignment",
+   "relation": "FIXED_BY",
+   "target": "excessive vibration",
+   "quote": "Check alignment first",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Excessive vibration"
+  },
+  {
+   "source": "coupling",
+   "relation": "AFFECTS",
+   "target": "excessive vibration",
+   "quote": "inspect the coupling for wear",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Excessive vibration"
+  },
+  {
+   "source": "sustained overload",
+   "relation": "CAUSES",
+   "target": "overheating",
+   "quote": "Overheating is typically caused by sustained overload",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "source": "dust",
+   "relation": "PART_OF",
+   "target": "cooling fin",
+   "quote": "Clear any dust or debris from the cooling fins and fan shroud",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "source": "debris",
+   "relation": "PART_OF",
+   "target": "cooling fin",
+   "quote": "Clear any dust or debris from the cooling fins and fan shroud",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "source": "cooling fin",
+   "relation": "PART_OF",
+   "target": "fan shroud",
+   "quote": "Clear any dust or debris from the cooling fins and fan shroud",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "source": "winding temperature",
+   "relation": "AFFECTS",
+   "target": "overheating",
+   "quote": "A winding temperature more than 40C above ambient during normal load is a signal to schedule inspection before the insulation degrades further",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Overheating"
+  },
+  {
+   "source": "bearing damage",
+   "relation": "CAUSES",
+   "target": "grinding noise",
+   "quote": "A grinding or rumbling noise usually points to bearing damage or contamination inside the bearing race.",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "source": "wrong voltage",
+   "relation": "CAUSES",
+   "target": "high-pitched whine",
+   "quote": "A high-pitched whine can indicate the motor is running at the wrong voltage or frequency.",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "source": "wrong frequency",
+   "relation": "CAUSES",
+   "target": "high-pitched whine",
+   "quote": "A high-pitched whine can indicate the motor is running at the wrong voltage or frequency.",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "source": "bent shaft",
+   "relation": "CAUSES",
+   "target": "rhythmic knocking",
+   "quote": "A rhythmic knocking that varies with shaft speed is often a bent shaft or a loose rotor component.",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "source": "loose rotor component",
+   "relation": "CAUSES",
+   "target": "rhythmic knocking",
+   "quote": "A rhythmic knocking that varies with shaft speed is often a bent shaft or a loose rotor component.",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "source": "noise source",
+   "relation": "PART_OF",
+   "target": "bearing housing",
+   "quote": "Isolate the noise source before disassembly by listening near each bearing housing independently.",
+   "passage": "electric_motor_manual.pdf:Troubleshooting > Unusual noise"
+  },
+  {
+   "source": "return roller",
+   "relation": "FIXED_BY",
+   "target": "belt tracking",
+   "quote": "Adjust the return roller by no more than 5 mm at a time and wait for two full belt revolutions before judging the result.",
+   "passage": "gearbox_conveyor_manual.pdf:Installation > Belt tracking"
+  },
+  {
+   "source": "gearbox",
+   "relation": "FIXED_BY",
+   "target": "foot bolt",
+   "quote": "tighten the foot bolts",
+   "passage": "gearbox_conveyor_manual.pdf:Installation > Gearbox mounting"
+  },
+  {
+   "source": "foot bolt",
+   "relation": "PART_OF",
+   "target": "gearbox",
+   "quote": "foot bolts",
+   "passage": "gearbox_conveyor_manual.pdf:Installation > Gearbox mounting"
+  },
+  {
+   "source": "flat surface",
+   "relation": "PART_OF",
+   "target": "gearbox",
+   "quote": "mount the gearbox on a flat surface",
+   "passage": "gearbox_conveyor_manual.pdf:Installation > Gearbox mounting"
+  },
+  {
+   "source": "lifted edge",
+   "relation": "AFFECTS",
+   "target": "belt splice",
+   "quote": "lifted edges or exposed fabric must be repaired",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Belt splice"
+  },
+  {
+   "source": "synthetic gear oil",
+   "relation": "FIXED_BY",
+   "target": "gear oil change",
+   "quote": "Change synthetic gear oil every 10,000 hours or two years.",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Gear oil change"
+  },
+  {
+   "source": "warm the gearbox",
+   "relation": "FIXED_BY",
+   "target": "gear oil change",
+   "quote": "Warm the gearbox first so the oil drains completely",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Gear oil change"
+  },
+  {
+   "source": "oil level mark",
+   "relation": "PART_OF",
+   "target": "gear oil change",
+   "quote": "and refill to the level mark",
+   "passage": "gearbox_conveyor_manual.pdf:Maintenance > Gear oil change"
+  },
+  {
+   "source": "chain stretch",
+   "relation": "AFFECTS",
+   "target": "chain",
+   "quote": "Replace the chain when elongation exceeds 3 percent",
+   "passage": "gearbox_conveyor_manual.pdf:Troubleshooting > Chain wear"
+  },
+  {
+   "source": "chain stretch",
+   "relation": "PART_OF",
+   "target": "chain",
+   "quote": "Replace the chain when elongation exceeds 3 percent",
+   "passage": "gearbox_conveyor_manual.pdf:Troubleshooting > Chain wear"
+  },
+  {
+   "source": "chain",
+   "relation": "REQUIRES",
+   "target": "sprocket",
+   "quote": "Replace the sprockets together with it",
+   "passage": "gearbox_conveyor_manual.pdf:Troubleshooting > Chain wear"
+  }
+ ],
+ "dropped": {
+  "bad_entity": 10,
+  "bad_relation": 9,
+  "entity_not_in_passage": 5,
+  "entity_not_in_quote": 13,
+  "quote_not_in_passage": 9,
+  "relation_entity_unknown": 69
+ },
+ "passages_by_attempts": {
+  "1": 43,
+  "2": 1
+ }
+}

@@ -7,6 +7,7 @@ from datetime import datetime
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app import sensors
+from app.graph.search import graph_enabled, search_across_manuals
 from app.incidents import search_past_incidents
 from app.rag.retrieval import get_manual_section, hybrid_search
 
@@ -55,8 +56,20 @@ TOOLS = [
         equipment_id="Optional; the same machine ranks higher",
     ),
 ]
-_SCHEMAS = {t["name"]: t["input_schema"] for t in TOOLS}
+# Offered only when the knowledge graph is configured (NEO4J_URI); see app/graph/.
+GRAPH_TOOL = _tool(
+    "search_across_manuals",
+    "Find the passages in every equipment manual that the knowledge graph links to a cause, "
+    "symptom or part, e.g. all machines where misalignment or a blocked breather causes a fault.",
+    ["query"],
+    query="Cause, symptom or part to look up",
+)
+_SCHEMAS = {t["name"]: t["input_schema"] for t in [*TOOLS, GRAPH_TOOL]}
 MAX_LENGTH = {"query": 500, "section": 200, "metric": 64, "equipment_id": 128}
+
+
+def available_tools() -> list[dict]:
+    return [*TOOLS, GRAPH_TOOL] if graph_enabled() else TOOLS
 
 
 @dataclass
@@ -98,6 +111,7 @@ async def run_tool(name: str, args: dict, db: AsyncSession) -> ToolResult:
         "get_manual_section": _section,
         "query_sensor_history": _sensor_history,
         "search_past_incidents": _past_incidents,
+        "search_across_manuals": _across_manuals,
     }[name]
     try:
         return await handler(args, db)
@@ -125,6 +139,14 @@ def _passages(chunks, empty_message: str) -> ToolResult:
 
 async def _search(args: dict, db: AsyncSession) -> ToolResult:
     return _passages(await hybrid_search(db, args["query"]), "No relevant documentation found.")
+
+
+async def _across_manuals(args: dict, db: AsyncSession) -> ToolResult:
+    if not graph_enabled():
+        return ToolResult({}, error="The knowledge graph is not configured (NEO4J_URI).")
+    return _passages(
+        await search_across_manuals(db, args["query"]), "The knowledge graph links nothing to this."
+    )
 
 
 async def _section(args: dict, db: AsyncSession) -> ToolResult:

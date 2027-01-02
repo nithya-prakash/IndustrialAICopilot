@@ -13,6 +13,7 @@ os.environ.update(
     CHECKPOINT_PATH="",
     UPLOAD_DIR=f"{_tmp}/uploads",
     LLM_API_KEY="",
+    NEO4J_URI="",  # the knowledge graph stays off unless a test turns it on
 )
 
 from app import db as app_db  # noqa: E402
