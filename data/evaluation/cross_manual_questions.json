@@ -1,0 +1,168 @@
+[
+ {
+  "question": "Which machines can overheat because of dirty or blocked cooling fins, and how should the fins be cleaned?",
+  "expected_sources": [
+   "electric_motor_manual.pdf:Troubleshooting > Overheating",
+   "air_compressor_manual.pdf:Troubleshooting > Compressor overheating",
+   "gearbox_conveyor_manual.pdf:Troubleshooting > Gearbox overheating"
+  ]
+ },
+ {
+  "question": "Where can misalignment cause trouble on these machines, and what alignment limits are given?",
+  "expected_sources": [
+   "electric_motor_manual.pdf:Troubleshooting > Excessive vibration",
+   "electric_motor_manual.pdf:Installation",
+   "centrifugal_pump_manual.pdf:Troubleshooting > Bearing overheating",
+   "centrifugal_pump_manual.pdf:Installation > Foundation and alignment"
+  ]
+ },
+ {
+  "question": "What happens when bearings are over-greased on the motor or the pump?",
+  "expected_sources": [
+   "electric_motor_manual.pdf:Maintenance > Lubrication",
+   "centrifugal_pump_manual.pdf:Troubleshooting > Bearing overheating"
+  ]
+ },
+ {
+  "question": "Which machines have a breather, and what goes wrong when it is blocked?",
+  "expected_sources": [
+   "air_compressor_manual.pdf:Troubleshooting > Excess oil carryover",
+   "gearbox_conveyor_manual.pdf:Troubleshooting > Oil leakage"
+  ]
+ },
+ {
+  "question": "On which machines is the oil level checked at a sight glass?",
+  "expected_sources": [
+   "air_compressor_manual.pdf:Troubleshooting > Excess oil carryover",
+   "gearbox_conveyor_manual.pdf:Troubleshooting > Gearbox overheating",
+   "centrifugal_pump_manual.pdf:Maintenance > Lubrication"
+  ]
+ },
+ {
+  "question": "What are the oil change intervals for the compressor, the pump and the gearbox?",
+  "expected_sources": [
+   "air_compressor_manual.pdf:Maintenance > Oil change",
+   "centrifugal_pump_manual.pdf:Maintenance > Lubrication",
+   "gearbox_conveyor_manual.pdf:Maintenance > Gear oil change"
+  ]
+ },
+ {
+  "question": "Which oil types or grades does each machine need?",
+  "expected_sources": [
+   "air_compressor_manual.pdf:Maintenance > Oil change",
+   "centrifugal_pump_manual.pdf:Maintenance > Lubrication",
+   "gearbox_conveyor_manual.pdf:Maintenance > Gear oil change"
+  ]
+ },
+ {
+  "question": "What temperature limits mean a machine is running too hot?",
+  "expected_sources": [
+   "electric_motor_manual.pdf:Troubleshooting > Overheating",
+   "centrifugal_pump_manual.pdf:Troubleshooting > Bearing overheating",
+   "air_compressor_manual.pdf:Troubleshooting > Compressor overheating",
+   "gearbox_conveyor_manual.pdf:Troubleshooting > Gearbox overheating"
+  ]
+ },
+ {
+  "question": "Which seals can leak, and when do they have to be replaced?",
+  "expected_sources": [
+   "centrifugal_pump_manual.pdf:Troubleshooting > Seal leakage",
+   "centrifugal_pump_manual.pdf:Maintenance > Mechanical seals",
+   "gearbox_conveyor_manual.pdf:Troubleshooting > Oil leakage"
+  ]
+ },
+ {
+  "question": "What has to be isolated or locked out before working on each machine?",
+  "expected_sources": [
+   "electric_motor_manual.pdf:Safety",
+   "centrifugal_pump_manual.pdf:Safety > Isolation",
+   "gearbox_conveyor_manual.pdf:Safety > Lockout for conveyors",
+   "air_compressor_manual.pdf:Safety > Depressurizing"
+  ]
+ },
+ {
+  "question": "What rules apply to choosing or mixing grease across the machines?",
+  "expected_sources": [
+   "electric_motor_manual.pdf:Maintenance > Lubrication",
+   "centrifugal_pump_manual.pdf:Maintenance > Mechanical seals",
+   "gearbox_conveyor_manual.pdf:Maintenance > Roller bearings"
+  ]
+ },
+ {
+  "question": "What problems does overfilling with oil cause?",
+  "expected_sources": [
+   "air_compressor_manual.pdf:Troubleshooting > Excess oil carryover",
+   "gearbox_conveyor_manual.pdf:Troubleshooting > Gearbox overheating",
+   "centrifugal_pump_manual.pdf:Maintenance > Lubrication"
+  ]
+ },
+ {
+  "question": "Which guards or safety devices must never be removed, bypassed or adjusted?",
+  "expected_sources": [
+   "electric_motor_manual.pdf:Safety",
+   "air_compressor_manual.pdf:Safety > Pressure relief",
+   "gearbox_conveyor_manual.pdf:Safety > Guards"
+  ]
+ },
+ {
+  "question": "How often are bearings greased, oiled or inspected on the different machines?",
+  "expected_sources": [
+   "electric_motor_manual.pdf:Maintenance > Bearings",
+   "gearbox_conveyor_manual.pdf:Maintenance > Roller bearings",
+   "centrifugal_pump_manual.pdf:Maintenance > Lubrication"
+  ]
+ },
+ {
+  "question": "Which parts are inspected at fixed operating-hour intervals, and how often?",
+  "expected_sources": [
+   "air_compressor_manual.pdf:Maintenance > Valve inspection",
+   "centrifugal_pump_manual.pdf:Maintenance > Impeller inspection",
+   "gearbox_conveyor_manual.pdf:Maintenance > Torque arm"
+  ]
+ },
+ {
+  "question": "Which noises point to a fault, and on which machines?",
+  "expected_sources": [
+   "electric_motor_manual.pdf:Troubleshooting > Unusual noise",
+   "centrifugal_pump_manual.pdf:Troubleshooting > Cavitation noise"
+  ]
+ },
+ {
+  "question": "Where must drained or leaked liquids go, and where must they never go?",
+  "expected_sources": [
+   "air_compressor_manual.pdf:Installation > Condensate drain",
+   "centrifugal_pump_manual.pdf:Safety > Hazardous fluids"
+  ]
+ },
+ {
+  "question": "What are the mounting and bolt tightening rules for the motor, the pump and the gearbox?",
+  "expected_sources": [
+   "electric_motor_manual.pdf:Installation",
+   "centrifugal_pump_manual.pdf:Installation > Foundation and alignment",
+   "gearbox_conveyor_manual.pdf:Installation > Gearbox mounting"
+  ]
+ },
+ {
+  "question": "What belt tension and tracking checks apply to the compressor and the conveyor?",
+  "expected_sources": [
+   "air_compressor_manual.pdf:Maintenance > Belt tension",
+   "gearbox_conveyor_manual.pdf:Troubleshooting > Belt slippage",
+   "gearbox_conveyor_manual.pdf:Installation > Belt tracking"
+  ]
+ },
+ {
+  "question": "Which machines must cool down before they are handled, and to what temperature?",
+  "expected_sources": [
+   "electric_motor_manual.pdf:Safety",
+   "centrifugal_pump_manual.pdf:Safety > Isolation"
+  ]
+ },
+ {
+  "question": "Where can air leaks or air getting into the system cause problems?",
+  "expected_sources": [
+   "air_compressor_manual.pdf:Troubleshooting > Frequent cycling",
+   "centrifugal_pump_manual.pdf:Troubleshooting > Low flow",
+   "centrifugal_pump_manual.pdf:Installation > Suction piping"
+  ]
+ }
+]

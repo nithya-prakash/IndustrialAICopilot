@@ -48,11 +48,15 @@ flowchart LR
 - **Ticket triage with n8n** ([`automation/n8n`](automation/n8n)): a flow turns a maintenance ticket into
   a work order (`POST /work-orders`) with a priority from the severity. Work orders that need a review
   stay `awaiting_approval` until a second person approves.
+- **Knowledge graph, optional** (`app/graph/`): parts, symptoms, causes and actions from the four
+  sample manuals in Neo4j, offered to the documents agent as `search_across_manuals` for questions
+  that span machines. Every link keeps a word-for-word quote from its passage.
 
 ## Results
 
 | What | Result | How |
 |---|---|---|
+| Cross-manual questions (21), knowledge graph | recall@10: hybrid over all documents 0.607, over only the 4 manuals 0.921, manuals + graph **0.944** (all passages found on 16 vs 17 of 21) | [details](#knowledge-graph-with-neo4j-optional) |
 | Retrieval, 53 questions on the 4 manuals | MRR: BM25 0.887, dense 0.771, hybrid 0.865, hybrid + rerank **0.959** (recall@1 0.943) | `python -m evaluation.retrieval_ablation` |
 | Paraphrased questions (50) | BM25 0.442, dense 0.677, hybrid 0.622, + rerank **0.730** (recall@1 0.66, recall@5 0.82) | written to share few words with the manual |
 | Real two-column DOE tip sheets (63) | BM25 0.796, dense 0.596, hybrid 0.755, + rerank **0.958** (recall@1 0.937) | evidence-anchored, [details](docs/real-document-evaluation.md) |
@@ -111,6 +115,41 @@ derived from the diagnosis id. Without the keys nothing changes and the package 
 Langfuse keeps them on site; names of technicians and reviewers are not sent. The tests check the
 recorded spans with an in-memory exporter; I have not run it against a Langfuse server.
 
+### Knowledge graph with Neo4j (optional)
+
+```bash
+pip install -r requirements-graph.txt
+# in .env: NEO4J_URI=bolt://localhost:7687 and your own NEO4J_PASSWORD
+docker compose --profile graph up -d neo4j
+python scripts/build_graph.py load      # loads data/graph/manual_graph.json
+python -m evaluation.graph_eval
+```
+
+`python scripts/build_graph.py extract` had a model read each of the 44 passages of the four sample
+manuals and return parts, symptoms, causes, actions and the links between them. Nothing it says is
+trusted: a link is kept only if its quote appears word for word in the passage and names both of its
+entities. 179 entities and 55 links survived; 100 claimed links and 15 entities were dropped. The
+result is committed, so loading, the tests and CI need no model. In Neo4j a full-text index finds the
+entities a question names; their passages count fully, passages of linked entities half. The
+documents agent gets this as a tool; normal search is unchanged. Without `NEO4J_URI` nothing changes.
+
+Measured on the same 10-document index as the Results table, with 21 questions I wrote before
+building the graph, each needing 2 to 4 passages from different manuals (61 in all):
+
+| Ranking | recall@5 | recall@10 | All passages in top 10 | MRR |
+| --- | --- | --- | --- | --- |
+| Hybrid + rerank, all documents (the app's search) | 0.536 | 0.607 | 7 of 21 | 0.738 |
+| Same, only the 4 manuals | 0.861 | 0.921 | 16 of 21 | 0.976 |
+| Graph only | 0.742 | 0.825 | 13 of 21 | 0.857 |
+| Only the 4 manuals + graph, fused | 0.849 | 0.944 | 17 of 21 | 0.940 |
+
+Most of the gain over the app's search comes from searching only the manuals, not from the graph.
+On top of that the graph changed one question of 21 (it found the pump's cavitation-noise passage),
+which is within noise. Fused into normal search it lowered MRR on the 53 single-passage questions
+from 0.959 to 0.921, so it is a separate tool, not part of every search. Groq was not reachable from
+my network, so a local `qwen2.5:7b` did the extraction, and the graph is sparse: only 7 entities
+appear in more than one manual. CI starts a real Neo4j for the two integration tests.
+
 ## Design choices
 
 - **A supervisor with small specialists** instead of one agent holding every tool: each step has a
@@ -161,6 +200,8 @@ If a deployment were high-risk, this is what the code already gives and what is 
   faults are only weakly detectable with z-scores (AUROC 0.84 and 0.74 at best).
 - There is no login. Run it locally or behind your own authentication. The n8n webhook has none either.
 - Scanned pages need Tesseract installed; without it they are skipped with a warning.
+- The knowledge graph covers only the four synthetic sample manuals and was extracted by a small
+  local model. On my 21 cross-manual questions it did not clearly beat hybrid search limited to them.
 
 ## Data sources
 
